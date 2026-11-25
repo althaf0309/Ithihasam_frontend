@@ -7,6 +7,7 @@ import { SeoMeta } from "@/components/SeoMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactCTAButtons } from "@/components/ContactCTAButtons";
 import { QuickBookingForm } from "@/components/QuickBookingForm";
+import { BookingPausedNotice } from "@/components/BookingPausedNotice";
 import { RentalGallery } from "@/components/RentalGallery";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { createKeywordSet } from "@/lib/seo";
@@ -36,6 +37,9 @@ function Shell({
   gallery,
   banner,
   waPlace,
+  paused,
+  pausedNote,
+  pausedNoteMl,
   children,
 }: {
   title: string;
@@ -50,6 +54,10 @@ function Shell({
   banner: { src: string; alt: string };
   /** City or locality put into the prefilled WhatsApp message. */
   waPlace?: string;
+  /** True where this city is not taking bookings right now. */
+  paused?: boolean;
+  pausedNote?: string;
+  pausedNoteMl?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -90,6 +98,14 @@ function Shell({
           <Breadcrumbs items={crumbs} />
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">{intro}</p>
+
+            {paused && pausedNote && (
+              <BookingPausedNotice note={pausedNote} noteMl={pausedNoteMl} className="mt-5 max-w-2xl" />
+            )}
+
+            {/* Call and WhatsApp stay available even when bookings are paused:
+                someone may still want to ask when the city reopens. Only the
+                form, which would silently collect dead requests, is removed. */}
             <div className="mt-6">
               <ContactCTAButtons size="lg" showLabels service="furniture and appliance rental" place={waPlace} />
             </div>
@@ -130,11 +146,15 @@ function Shell({
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <QuickBookingForm
-            compact
-            formName="rental"
-            serviceOptions={rentalServiceOptions}
-          />
+          {paused && pausedNote ? (
+            <BookingPausedNotice note={pausedNote} noteMl={pausedNoteMl} />
+          ) : (
+            <QuickBookingForm
+              compact
+              formName="rental"
+              serviceOptions={rentalServiceOptions}
+            />
+          )}
         </aside>
       </section>
 
@@ -275,6 +295,9 @@ export function RentalCityPage() {
       badge={city.district}
       h1={`Furniture and Appliance Rental in ${city.name}`}
       waPlace={city.name}
+      paused={city.bookingPaused}
+      pausedNote={city.bookingPausedNote}
+      pausedNoteMl={city.bookingPausedNoteMl}
       intro={`Ithihasam rents furniture and appliances on a monthly subscription across ${city.name} (${city.aka}). Demand here comes from ${city.demandDriver}. Most of our ${city.name} rentals go into ${city.propertyMix}.`}
       gallery={gallery()}
       banner={RENTAL_IMAGES.appliance}
@@ -307,6 +330,9 @@ export function RentalLocalityPage() {
   return (
     <Shell
       waPlace={locality.name}
+      paused={city.bookingPaused}
+      pausedNote={city.bookingPausedNote}
+      pausedNoteMl={city.bookingPausedNoteMl}
       title={`Furniture Rental in ${locality.name}, ${city.name} | Ithihasam`}
       description={`Monthly furniture and appliance rental in ${locality.name}, ${city.name}. Beds, sofas, wardrobes and appliances delivered and installed.`}
       keywords={createKeywordSet(`furniture rental ${locality.name}`, `furniture on rent ${locality.name}`, `furniture rental ${city.name}`, `appliance rental ${locality.name}`)}

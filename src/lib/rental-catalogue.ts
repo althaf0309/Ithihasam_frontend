@@ -22,6 +22,14 @@ export interface RentalCity {
   demandDriver: string;
   propertyMix: string;
   localities: RentalLocality[];
+  /**
+   * True where the city is not taking bookings right now. The pages keep all
+   * of their content; only the enquiry form is replaced by a notice, so the
+   * site does not collect requests nobody will act on.
+   */
+  bookingPaused?: boolean;
+  bookingPausedNote?: string;
+  bookingPausedNoteMl?: string;
 }
 
 export interface RentalItem {
@@ -77,6 +85,12 @@ export const rentalCities: RentalCity[] = [
     name: "Trivandrum",
     aka: "Thiruvananthapuram",
     district: "Thiruvananthapuram district",
+    // Mirrors scripts/rental-data.mjs. Set both to reopen the city.
+    bookingPaused: true,
+    bookingPausedNote:
+      "Rentals in Trivandrum are temporarily closed for new bookings while we restore the service here. We are not accepting requests for this city at the moment.",
+    bookingPausedNoteMl:
+      "തിരുവനന്തപുരത്തെ വാടക സേവനം പുനഃസ്ഥാപിക്കുന്നതിനാൽ പുതിയ ബുക്കിംഗുകൾ താൽക്കാലികമായി നിർത്തിവച്ചിരിക്കുന്നു. ഈ നഗരത്തിൽ ഇപ്പോൾ അഭ്യർത്ഥനകൾ സ്വീകരിക്കുന്നില്ല.",
     demandDriver:
       "Technopark employees and government-sector staff on transferable postings, plus a large student population, all of whom move frequently enough that buying furniture makes little sense",
     propertyMix:

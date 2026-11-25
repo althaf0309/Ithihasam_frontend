@@ -1024,6 +1024,16 @@ function bundlesHtml(route) {
 function rentalSectionsHtml(route) {
   const parts = [];
 
+  // Stated first, before the catalogue, so nobody reads the whole page and
+  // only then discovers we cannot take the booking. The page keeps all of its
+  // content either way: it still ranks and still tells people what is offered.
+  if (route.bookingPaused && route.bookingPausedNote) {
+    parts.push(
+      `<h2>Bookings paused in this city</h2>` +
+        `<p class="seo-citable"><strong>${escapeHtml(route.bookingPausedNote)}</strong></p>`,
+    );
+  }
+
   if (route.gallery?.length) {
     parts.push(
       `<h2>Photos</h2><div class="seo-gallery">` +

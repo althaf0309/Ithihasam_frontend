@@ -45,6 +45,18 @@ export const rentalCities = [
     name: "Trivandrum",
     aka: "Thiruvananthapuram",
     district: "Thiruvananthapuram district",
+    // Bookings are paused here while the city is being restored. The pages
+    // keep every word of their content: removing them would throw away
+    // rankings that take months to earn back, and a customer who searches
+    // "furniture rental Technopark" should still find us and read what we
+    // offer, just with an honest notice that we cannot take the booking yet.
+    //
+    // Set this to false to reopen the city. Nothing else needs changing.
+    bookingPaused: true,
+    bookingPausedNote:
+      "Rentals in Trivandrum are temporarily closed for new bookings while we restore the service here. We are not accepting requests for this city at the moment.",
+    bookingPausedNoteMl:
+      "തിരുവനന്തപുരത്തെ വാടക സേവനം പുനഃസ്ഥാപിക്കുന്നതിനാൽ പുതിയ ബുക്കിംഗുകൾ താൽക്കാലികമായി നിർത്തിവച്ചിരിക്കുന്നു. ഈ നഗരത്തിൽ ഇപ്പോൾ അഭ്യർത്ഥനകൾ സ്വീകരിക്കുന്നില്ല.",
     demandDriver:
       "Technopark employees and government-sector staff on transferable postings, plus a large student population, all of whom move frequently enough that buying furniture makes little sense",
     propertyMix:

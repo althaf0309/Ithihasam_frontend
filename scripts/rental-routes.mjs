@@ -123,6 +123,10 @@ export function rentalRoutes({ businessPhone, siteUrl }) {
       banner: BANNERS.appliance,
       priority: "0.9",
       isRental: true,
+      // Carried onto the page so the prerendered HTML states it too, not just
+      // the React version.
+      bookingPaused: city.bookingPaused,
+      bookingPausedNote: city.bookingPausedNote,
       rentalHowItWorks: howItWorks,
       rentalLocalities: city.localities.map((loc) => [
         `Furniture rental in ${loc.name}`,
@@ -151,6 +155,8 @@ export function rentalRoutes({ businessPhone, siteUrl }) {
         h1: `Furniture Rental in ${loc.name}`,
         areaName: loc.name,
         district: city.district,
+        bookingPaused: city.bookingPaused,
+        bookingPausedNote: city.bookingPausedNote,
         // The locality note is what makes each of these 24 pages distinct.
         intro: `Ithihasam rents furniture and appliances monthly in ${loc.name}, ${city.name} — an area known for ${loc.note}. Delivery, installation and maintenance are included for the whole rental period.`,
         items: cityProducts.length ? cityProducts.map((item) => item.name) : rentalCatalogue.map((item) => item.name),

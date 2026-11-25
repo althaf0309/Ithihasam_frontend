@@ -22,6 +22,7 @@ import {
 import { constructionDistricts, allConstructionServices } from "./construction-data.mjs";
 import { allTowns, townDetail } from "./construction-towns.mjs";
 import { designCategories } from "./design-data.mjs";
+import { rentalCities } from "./rental-data.mjs";
 
 const problems = [];
 
@@ -510,6 +511,41 @@ if (!constructionSource) {
       problems.push(
         `"${category.slug}": name "${used}" is ${used.length} characters, which overflows a ` +
           "60-character title once the place name and brand suffix are added. Add a shortName.",
+      );
+    }
+  }
+}
+
+
+// --- 9. Paused rental cities -------------------------------------------------
+//
+// bookingPaused lives in two hand-maintained copies: rental-data.mjs drives
+// the prerendered HTML and rental-catalogue.ts drives the React page. If one
+// is reopened and the other is not, a bookable city shows a "not accepting
+// requests" notice, or a paused city keeps taking requests nobody will act on.
+{
+  const catalogue = read("src/lib/rental-catalogue.ts");
+
+  for (const city of rentalCities) {
+    const paused = Boolean(city.bookingPaused);
+
+    if (catalogue) {
+      // Find this city's block in the mirror and check the flag agrees.
+      const block = catalogue.split(`slug: "${city.slug}"`)[1]?.slice(0, 900) ?? "";
+      const mirrored = /bookingPaused:\s*true/.test(block);
+
+      if (paused !== mirrored) {
+        problems.push(
+          `rental city "${city.slug}": bookingPaused is ${paused} in scripts/rental-data.mjs but ` +
+            `${mirrored} in src/lib/rental-catalogue.ts — the page and the prerendered HTML would disagree`,
+        );
+      }
+    }
+
+    if (paused && !city.bookingPausedNote) {
+      problems.push(
+        `rental city "${city.slug}" is paused with no bookingPausedNote, so the form would be ` +
+          "hidden with no explanation",
       );
     }
   }
