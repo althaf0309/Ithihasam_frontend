@@ -5,6 +5,7 @@ import { ArrowLeft, Calendar, User } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { QuickBookingForm } from "@/components/QuickBookingForm";
+import { ContactCTAButtons } from "@/components/ContactCTAButtons";
 import { SeoMeta } from "@/components/SeoMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { fetchBlogPost } from "@/lib/api";
@@ -15,7 +16,7 @@ import { useLang } from "@/contexts/LangContext";
 
 export default function BlogDetail() {
   const { slug = "" } = useParams<{ slug: string }>();
-  const { formatDate, t } = useLang();
+  const { formatDate, lang, t } = useLang();
   const { data: post, isLoading, isError } = useQuery({
     queryKey: ["blog-post", slug],
     queryFn: () => fetchBlogPost(slug),
@@ -114,10 +115,31 @@ export default function BlogDetail() {
               <span className="flex items-center gap-1"><Calendar size={14} /> {formatDate(post.published_at)}</span>
               <span>{post.read_time_minutes} {t("blog.readTime")}</span>
             </div>
+            {/* A blog post had the booking form in the sidebar and no call or
+                WhatsApp button at all, so a reader on a phone had to scroll
+                past the whole article to reach any way of contacting us. */}
+            <div className="mb-8">
+              <ContactCTAButtons showLabels />
+            </div>
+
             <article
               className="prose prose-sm max-w-none text-foreground prose-headings:text-foreground prose-p:text-muted-foreground prose-strong:text-foreground prose-a:text-primary prose-img:rounded-2xl prose-img:shadow-[var(--card-shadow)]"
               dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }}
             />
+
+            <div className="mt-10 rounded-2xl border bg-card p-5">
+              <h2 className="text-lg font-bold text-foreground">
+                {lang === "ml" ? "നിങ്ങളുടെ ജോലിക്ക് ഒരു ക്വോട്ട് വേണോ?" : "Want a quote for your own job?"}
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {lang === "ml"
+                  ? "വിളിക്കുക അല്ലെങ്കിൽ വാട്ട്സ്ആപ്പ് ചെയ്യുക — സ്കോപ്പ് മനസ്സിലാക്കിയ ശേഷം ഞങ്ങൾ നിരക്ക് പറയും."
+                  : "Call or WhatsApp us. We quote per job once we understand the scope."}
+              </p>
+              <div className="mt-4">
+                <ContactCTAButtons size="lg" showLabels />
+              </div>
+            </div>
           </div>
 
           <aside className="lg:sticky lg:top-24">
