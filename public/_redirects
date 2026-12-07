@@ -1,4 +1,10 @@
 # Netlify / Cloudflare Pages SPA fallback.
 # Prerendered routes are real files and are served directly; everything else
 # falls through to the React shell instead of hard-404ing.
+/carpentry-chalod /carpentry-chalode 301!
+/carpentry-chalod/ /carpentry-chalode 301!
+/electrician-chalod /electrician-chalode 301!
+/electrician-chalod/ /electrician-chalode 301!
+/cctv-installation-chalod /cctv-installation-chalode 301!
+/cctv-installation-chalod/ /cctv-installation-chalode 301!
 /*    /index.html   200

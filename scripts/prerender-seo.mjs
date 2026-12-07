@@ -277,7 +277,10 @@ function localRoutes() {
         priority: primaryPrefix ? "0.4" : "0.7",
         parentServicePath: `/services/${parentSlug}`,
         localConditions: localConditions(area),
-        neighbours: neighbours.map((n) => [`${serviceName} in ${n.name}`, `/${prefix}-${n.slug}`]),
+        neighbours: neighbours.map((n) => [
+          `${serviceName} in ${n.name}`,
+          `/${primaryPrefix ?? prefix}-${n.slug}`,
+        ]),
         areaHubPath: `/locations/${area.slug}`,
         breadcrumbs: [["Home", "/"], ["Services", "/services"], [parent?.name ?? serviceName, `/services/${parentSlug}`], [`${serviceName} in ${area.name}`, `/${prefix}-${area.slug}`]],
         faqs: [
@@ -627,7 +630,7 @@ function headFor(route) {
     <title>${escapeHtml(route.title)}</title>
     <meta name="description" content="${escapeHtml(route.description)}">
     <meta name="author" content="Ithihasam">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="robots" content="${route.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"}">
     <link rel="canonical" href="${escapeHtml(canonical)}">
     <meta property="og:type" content="${route.isArticle ? "article" : "website"}">
     <meta property="og:locale" content="en_IN">
@@ -1273,6 +1276,42 @@ function outputPath(routePath) {
   return normalized ? path.join(distDir, normalized, "index.html") : path.join(distDir, "index.html");
 }
 
+/**
+ * A real 404 page, written to dist/404.html.
+ *
+ * Unknown URLs previously fell through nginx's SPA rule to index.html and
+ * returned HTTP 200. React then rendered its not-found screen, but a crawler
+ * only reads the status line: Search Console counted these as soft 404s, and
+ * a 200 invites Google to keep recrawling pages that do not exist.
+ *
+ * nginx serves this file with `error_page 404 /404.html` so the status code
+ * and the page finally agree. It carries noindex, and links back into the
+ * site so a visitor who lands here is not at a dead end.
+ */
+function writeNotFoundPage(shell) {
+  const html = routeHtml(shell, {
+    path: "/404",
+    title: "Page not found | Ithihasam",
+    description: "This page does not exist. Browse Ithihasam services, construction materials, or get in touch.",
+    h1: "That page does not exist",
+    intro:
+      "The page you asked for is not here. It may have moved, or the link may be wrong. " +
+      "Everything Ithihasam offers is reachable from the links below.",
+    image: "/og/default.jpg",
+    noindex: true,
+    sectionLinks: [
+      ["All home maintenance services", "/services"],
+      ["Construction materials and building services", "/construction"],
+      ["Furniture and appliance rental", "/rentals"],
+      ["Service areas across Kerala", "/locations"],
+      ["Contact us", "/contact"],
+    ],
+    breadcrumbs: [["Home", "/"]],
+  });
+
+  fs.writeFileSync(path.join(distDir, "404.html"), html, "utf8");
+}
+
 function writeRoute(shell, route) {
   const target = outputPath(route.path);
   fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -1522,6 +1561,7 @@ for (const route of routes) {
 const { written, total } = writeSitemaps(routes);
 const feedCount = writeFeed(routes);
 writeNetlifyRedirects();
+writeNotFoundPage(shell);
 writeLlmsTxt();
 
 const canonicalised = routes.filter((route) => route.canonicalOverride).length;

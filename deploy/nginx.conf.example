@@ -34,6 +34,12 @@ server {
     root /var/www/ithihasam/dist;
     index index.html;
 
+    # Redirect service-name synonyms straight to their primary landing pages,
+    # including trailing-slash variants, in a single hop.
+    rewrite ^/smart-home-setup-(.+?)/?$ /smart-home-$1 permanent;
+    rewrite ^/fridge-repair-(.+?)/?$ /refrigerator-repair-$1 permanent;
+    rewrite ^/(.+)-chalod/?$ /$1-chalode permanent;
+
     # Canonical URL style is no-trailing-slash, matching sitemap.xml and every
     # <link rel="canonical">. Strip a trailing slash so both forms resolve to one.
     rewrite ^/(.*)/$ /$1 permanent;
@@ -86,16 +92,6 @@ server {
         try_files /feed.xml =404;
     }
 
-    # Redirect service-name synonyms to their primary landing pages. These
-    # names otherwise serve near-duplicate pages with only a canonical hint.
-    location ~ ^/smart-home-setup-(.+)$ {
-        return 301 /smart-home-$1;
-    }
-
-    location ~ ^/fridge-repair-(.+)$ {
-        return 301 /refrigerator-repair-$1;
-    }
-
     location /assets/ {
         expires 1y;
         add_header Cache-Control "public, immutable";
@@ -107,9 +103,21 @@ server {
         access_log off;
     }
 
-    # Prerendered directories resolve to their index.html; anything else falls
-    # back to the React shell so client-side routes work on a cold load.
+    # Prerendered directories resolve to their index.html. Anything else is a
+    # genuine 404: every real route on this site is prerendered, so falling
+    # back to the React shell would answer an unknown URL with HTTP 200 and a
+    # client-rendered "not found" screen. A crawler reads only the status
+    # line, so Search Console counted those as soft 404s and kept recrawling
+    # pages that do not exist.
     location / {
-        try_files $uri $uri/index.html $uri/ /index.html;
+        try_files $uri $uri/index.html $uri/ =404;
+    }
+
+    # The prerendered 404 page, served with a real 404 status so the code and
+    # the page agree. It carries noindex and links back into the site.
+    error_page 404 /404.html;
+
+    location = /404.html {
+        internal;
     }
 }

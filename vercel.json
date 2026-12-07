@@ -3,6 +3,33 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/smart-home-setup-:area",
+      "destination": "/smart-home-:area",
+      "statusCode": 301
+    },
+    {
+      "source": "/fridge-repair-:area",
+      "destination": "/refrigerator-repair-:area",
+      "statusCode": 301
+    },
+    {
+      "source": "/carpentry-chalod",
+      "destination": "/carpentry-chalode",
+      "statusCode": 301
+    },
+    {
+      "source": "/electrician-chalod",
+      "destination": "/electrician-chalode",
+      "statusCode": 301
+    },
+    {
+      "source": "/cctv-installation-chalod",
+      "destination": "/cctv-installation-chalode",
+      "statusCode": 301
+    }
+  ],
   "headers": [
     {
       "source": "/feed.xml",
