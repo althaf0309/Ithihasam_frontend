@@ -111,6 +111,15 @@ export const rentalCities: RentalCity[] = [
     name: "Kozhikode",
     aka: "Calicut",
     district: "Kozhikode district",
+    // Bookings are paused while the city is restored. Every page keeps its
+    // content: the rankings took months to earn and a customer searching
+    // for furniture rental here should still find us and read what we offer.
+    // Set bookingPaused to false in BOTH files to reopen.
+    bookingPaused: true,
+    bookingPausedNote:
+      "Rentals in Kozhikode are temporarily closed for new bookings while we restore the service here. We are not accepting requests for this city at the moment.",
+    bookingPausedNoteMl:
+      "കോഴിക്കോട്ടെ വാടക സേവനം പുനഃസ്ഥാപിക്കുന്നതിനാൽ പുതിയ ബുക്കിംഗുകൾ താൽക്കാലികമായി നിർത്തിവച്ചിരിക്കുന്നു. ഈ നഗരത്തിൽ ഇപ്പോൾ അഭ്യർത്ഥനകൾ സ്വീകരിക്കുന്നില്ല.",
     demandDriver:
       "Cyberpark staff, medical college students and staff, and trading families moving between rented properties, in a city where unfurnished lets are the norm",
     propertyMix: "apartments, independent rented houses, hostels, and staff accommodation",

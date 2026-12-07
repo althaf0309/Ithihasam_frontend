@@ -79,6 +79,23 @@ server {
         try_files /sitemap.xml =404;
     }
 
+    # RSS feeds are useful to readers but are not search landing pages.
+    location = /feed.xml {
+        add_header Content-Type "application/rss+xml";
+        add_header X-Robots-Tag "noindex" always;
+        try_files /feed.xml =404;
+    }
+
+    # Redirect service-name synonyms to their primary landing pages. These
+    # names otherwise serve near-duplicate pages with only a canonical hint.
+    location ~ ^/smart-home-setup-(.+)$ {
+        return 301 /smart-home-$1;
+    }
+
+    location ~ ^/fridge-repair-(.+)$ {
+        return 301 /refrigerator-repair-$1;
+    }
+
     location /assets/ {
         expires 1y;
         add_header Cache-Control "public, immutable";

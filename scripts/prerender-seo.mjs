@@ -1279,6 +1279,26 @@ function writeRoute(shell, route) {
   fs.writeFileSync(target, routeHtml(shell, route), "utf8");
 }
 
+/**
+ * Synonym routes used to return a second prerendered page with a canonical
+ * tag. Send them straight to the primary URL instead, so hosts that support
+ * Netlify's redirects format consolidate signals before serving the page.
+ */
+function writeNetlifyRedirects() {
+  const redirects = [];
+
+  for (const [sourcePrefix, targetPrefix] of Object.entries(duplicateTemplateCanonicals)) {
+    for (const area of serviceAreas) {
+      redirects.push(`/${sourcePrefix}-${area.slug} /${targetPrefix}-${area.slug} 301!`);
+      redirects.push(`/${sourcePrefix}-${area.slug}/ /${targetPrefix}-${area.slug} 301!`);
+    }
+  }
+
+  const redirectsPath = path.join(distDir, "_redirects");
+  const existing = fs.existsSync(redirectsPath) ? fs.readFileSync(redirectsPath, "utf8").trim() : "";
+  fs.writeFileSync(redirectsPath, `${redirects.join("\n")}\n${existing ? `${existing}\n` : ""}`, "utf8");
+}
+
 function urlsetXml(entries) {
   const body = entries
     .map(
@@ -1501,6 +1521,7 @@ for (const route of routes) {
 
 const { written, total } = writeSitemaps(routes);
 const feedCount = writeFeed(routes);
+writeNetlifyRedirects();
 writeLlmsTxt();
 
 const canonicalised = routes.filter((route) => route.canonicalOverride).length;
