@@ -311,6 +311,10 @@ export function constructionRoutes({ businessPhone, siteUrl }) {
         banner: { src: cardFor(service), alt: `${service.name} in ${town.name}` },
         priority: "0.7",
         isConstruction: true,
+        // Read by scripts/index-policy.mjs, which can withdraw these from the
+        // index without deleting them.
+        isConstructionTownPage: service.kind === "material" || service.kind === "sitework" || service.kind === "building",
+        isDesignTownPage: !["material", "sitework", "building"].includes(service.kind),
         constructionSteps: howItWorks,
         constructionCompliance: service.compliance,
         constructionPartnerNote: service.partner ? PARTNER_NOTE : undefined,
