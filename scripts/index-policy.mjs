@@ -20,11 +20,15 @@ export const indexPolicy = {
   // 864 construction pages, one per category per town. Measured 75-90%
   // similar to each other; the dashboard shows 1-3 views each over 30 days.
   // The district and category pages above them are the ones that rank.
-  constructionTownPages: true,
+  //
+  // Withdrawn 2026-12-13. The indexed count had not moved from ~1,518 since
+  // August across 1,600 added pages, so these were competing with the pages
+  // that earn enquiries rather than adding to them.
+  constructionTownPages: false,
 
   // 576 design, interior and decoration pages, same shape. Near-zero traffic
-  // across every category.
-  designTownPages: true,
+  // across every category. Withdrawn 2026-12-13 for the same reason.
+  designTownPages: false,
 
   // 1,028 home-service landing pages (electrician-thalassery and so on).
   // These are the site's best performers: 20-50% contact rate. Leave on.
