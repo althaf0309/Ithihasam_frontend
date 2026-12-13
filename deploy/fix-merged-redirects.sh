@@ -105,6 +105,12 @@ fi
 systemctl reload nginx
 ok "nginx reloaded"
 
+# A reload is not instant: worker processes finish their current requests on
+# the old config first. Verifying immediately reported 404 for URLs that are
+# now correctly 301, which looked like a failure and rolled nothing back but
+# alarmed the operator.
+sleep 3
+
 # ------------------------------------------------------------ verify
 
 log "Verifying"
