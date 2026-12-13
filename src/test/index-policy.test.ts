@@ -10,11 +10,11 @@ describe("index policy", () => {
     expect(indexPolicy.localServicePages).toBe(true);
   });
 
-  it("records the sections currently withdrawn", () => {
-    // Not a judgement that they should be off, but a tripwire: flipping one
-    // back should be a decision someone makes, not a silent edit.
-    expect(indexPolicy.constructionTownPages).toBe(false);
-    expect(indexPolicy.designTownPages).toBe(false);
+  it("records which sections are currently indexable", () => {
+    // A tripwire, not a judgement: withdrawing a section should be a decision
+    // someone makes, not a silent edit. Change these when you change a flag.
+    expect(indexPolicy.constructionTownPages).toBe(true);
+    expect(indexPolicy.designTownPages).toBe(true);
   });
 
   it("keeps synonym pages out of the index", () => {

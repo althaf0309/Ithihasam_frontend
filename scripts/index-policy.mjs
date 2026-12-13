@@ -21,14 +21,13 @@ export const indexPolicy = {
   // similar to each other; the dashboard shows 1-3 views each over 30 days.
   // The district and category pages above them are the ones that rank.
   //
-  // Withdrawn 2026-12-13. The indexed count had not moved from ~1,518 since
-  // August across 1,600 added pages, so these were competing with the pages
-  // that earn enquiries rather than adding to them.
-  constructionTownPages: false,
+  // Withdrawn 2026-12-13 and restored the same day at the owner's request:
+  // the pages are wanted in the index while the section is being expanded.
+  constructionTownPages: true,
 
   // 576 design, interior and decoration pages, same shape. Near-zero traffic
-  // across every category. Withdrawn 2026-12-13 for the same reason.
-  designTownPages: false,
+  // across every category. Withdrawn and restored 2026-12-13, as above.
+  designTownPages: true,
 
   // 1,028 home-service landing pages (electrician-thalassery and so on).
   // These are the site's best performers: 20-50% contact rate. Leave on.
