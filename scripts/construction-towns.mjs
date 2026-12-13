@@ -15,6 +15,112 @@
 // nothing here asserts work Ithihasam has done.
 
 export const townDetail = {
+  // ----------------------------------------------------------- Thrissur
+  //
+  // Derived from what site-data.mjs already records for these areas:
+  // Kodungallur and Chavakkad as coastal with damp and corrosion problems,
+  // Kodakara as a highway corridor, Kunnamkulam as a trade town with
+  // warehouses. Nothing here asserts a soil type that data does not support.
+  "Thrissur City": {
+    district: "thrissur",
+    terrain:
+      "midland with firm bearing across most of the city and its suburbs",
+    access:
+      "city roads with loading restrictions through the day, so delivery timing matters as much as distance",
+    building: "flats, heritage homes, villas, retail outlets and institutional buildings",
+    note: "City-centre deliveries are usually scheduled early, because loading restrictions apply through the working day.",
+  },
+  "Guruvayur": {
+    district: "thrissur",
+    terrain:
+      "coastal midland, firm enough for ordinary foundations",
+    access:
+      "temple-town traffic restricts larger vehicles for much of the day",
+    building: "hotels, lodges, guest houses and temple-side commercial units",
+    note: "Heavy year-round visitor footfall means commercial work is usually phased around occupancy rather than done in one shutdown.",
+  },
+  "Kunnamkulam": {
+    district: "thrissur",
+    terrain:
+      "midland with firm bearing",
+    access:
+      "good lorry access, being a long-standing trade town",
+    building: "merchant homes, shop buildings, warehouses and small manufacturing units",
+    note: "As a trade centre with warehouses and workshops, heavy-vehicle access here is better than most towns of its size.",
+  },
+  "Chalakudy": {
+    district: "thrissur",
+    terrain:
+      "midland near the river, with low-lying ground in parts",
+    access:
+      "strong highway access on NH-544, so full loads reach most sites",
+    building: "independent houses, roadside shops and small industrial units",
+    note: "Highway frontage makes full-load delivery practical, which brings the per-unit rate down on larger orders.",
+  },
+  "Irinjalakuda": {
+    district: "thrissur",
+    terrain:
+      "midland with firm bearing",
+    access:
+      "good access on main roads, narrower lanes in older neighbourhoods",
+    building: "family homes, apartments, colleges and clinics",
+    note: "Established neighbourhoods often have narrow approaches, so part loads are more common than the town's size suggests.",
+  },
+  "Kodungallur": {
+    district: "thrissur",
+    terrain:
+      "coastal belt with a high water table and damp-prone ground",
+    access:
+      "coastal and town roads are workable for standard loads",
+    building: "coastal homes, rental properties, shops and guest houses",
+    note: "Damp and rust are the recurring problems here, which is why colour-coated roofing and corrosion-resistant fittings are worth the difference.",
+  },
+  "Wadakkanchery": {
+    district: "thrissur",
+    terrain:
+      "midland with farm land and growing residential pockets",
+    access:
+      "adequate road access, narrower approaches to farm plots",
+    building: "independent homes, new villa projects and farm properties",
+    note: "New villa plots are often cut from farm land, so levelling and access roads are usually priced before the building itself.",
+  },
+  "Chavakkad": {
+    district: "thrissur",
+    terrain:
+      "beachside coastal ground with sandy soil",
+    access:
+      "coastal road access is workable, narrower lanes near the beach",
+    building: "coastal residences, guest houses, apartments and retail outlets",
+    note: "Salt air corrodes plain fittings fast on this stretch, so corrosion-resistant hardware and colour-coated sheet outlast the cheaper option by years.",
+  },
+  "Ollur": {
+    district: "thrissur",
+    terrain:
+      "suburban midland with firm bearing",
+    access:
+      "good access on the city approach roads",
+    building: "apartments, gated-community homes and roadside businesses",
+    note: "Close enough to the city that gated-community and apartment work runs to tighter programmes than elsewhere in the district.",
+  },
+  "Mala": {
+    district: "thrissur",
+    terrain:
+      "semi-urban midland",
+    access:
+      "reasonable road access for standard loads",
+    building: "family homes, rental houses, shops and small workshops",
+    note: "Semi-urban plots here keep groundwork straightforward, so the delivered material rate is usually the number worth negotiating.",
+  },
+  "Kodakara": {
+    district: "thrissur",
+    terrain:
+      "midland along the highway corridor, generally firm",
+    access:
+      "excellent highway access for full loads",
+    building: "independent homes, roadside commercial units and godowns",
+    note: "The highway corridor makes this one of the easier places in the district for bulk delivery.",
+  },
+
   // ------------------------------------------------------------- Kannur
   "Thalassery": {
     district: "kannur",

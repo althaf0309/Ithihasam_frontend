@@ -34,6 +34,15 @@ export const constructionDistricts = [
     demand: "commercial buildings, apartments, and shop construction",
   },
   {
+    slug: "thrissur",
+    name: "Thrissur",
+    towns: ["Thrissur City", "Guruvayur", "Kunnamkulam", "Chalakudy", "Irinjalakuda",
+      "Kodungallur", "Wadakkanchery", "Chavakkad", "Ollur", "Mala", "Kodakara"],
+    context:
+      "a district split between a dense city, a coastal belt where damp and salt decide what lasts, and highway-corridor towns where full loads reach site easily",
+    demand: "independent houses, commercial and hotel property, and coastal-belt renovation",
+  },
+  {
     slug: "ernakulam",
     name: "Ernakulam",
     towns: ["Kochi", "Kakkanad", "Aluva", "Perumbavoor", "Angamaly", "Muvattupuzha", "Tripunithura", "Kothamangalam"],

@@ -124,7 +124,13 @@ describe("construction catalogue", () => {
   it("gives every town the detail its page depends on", () => {
     // A town missing these renders generic copy, which is what makes 864 pages
     // read as duplicates rather than as distinct places.
-    expect(constructionTowns.length).toBe(48);
+    // Every district must contribute towns, rather than asserting a total
+    // that goes stale whenever a district is added.
+    expect(constructionTowns.length).toBeGreaterThanOrEqual(48);
+    for (const district of constructionDistricts) {
+      const towns = constructionTowns.filter((t) => t.districtSlug === district.slug);
+      expect(towns.length, `${district.slug} has no towns with detail`).toBeGreaterThan(0);
+    }
 
     for (const town of constructionTowns) {
       expect(town.terrain.length, `${town.slug} has no terrain`).toBeGreaterThan(15);
