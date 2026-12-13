@@ -122,6 +122,18 @@ export const townDetail = {
   },
 
   // ------------------------------------------------------------- Kannur
+  "Mahe": {
+    district: "kannur",
+    terrain: "coastal ground with sandy topsoil, as on the neighbouring Thalassery stretch",
+    access:
+      "compact town streets limit vehicle size, and a delivery crosses the Kerala-Puducherry boundary",
+    building: "apartments, villas, guest houses and compact commercial units",
+    // Mahe is a Puducherry enclave, not part of Kannur district. It is grouped
+    // here because it is served from the Kannur team and sits between
+    // Thalassery and Panoor; the note says so rather than implying otherwise.
+    note: "Mahe is a Puducherry enclave surrounded by Kannur district, so material moving in crosses a state boundary and the paperwork for a load differs from a delivery within Kerala.",
+  },
+
   "Thalassery": {
     district: "kannur",
     terrain: "coastal laterite with a firm base close to the surface",

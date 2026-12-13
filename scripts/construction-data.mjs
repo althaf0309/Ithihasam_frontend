@@ -20,7 +20,7 @@ export const constructionDistricts = [
   {
     slug: "kannur",
     name: "Kannur",
-    towns: ["Thalassery", "Taliparamba", "Payyannur", "Mattannur", "Iritty", "Kuthuparamba", "Panoor", "Chakkarakkal"],
+    towns: ["Thalassery", "Taliparamba", "Payyannur", "Mattannur", "Iritty", "Kuthuparamba", "Panoor", "Chakkarakkal", "Mahe"],
     context:
       "a mix of individual house construction on family plots and steady renovation of older properties, with laterite still widely used alongside concrete blocks",
     demand: "independent houses, compound walls, and renovation of older homes",

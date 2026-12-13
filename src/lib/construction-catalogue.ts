@@ -67,7 +67,8 @@ export const constructionDistricts: ConstructionDistrict[] = [
       "Iritty",
       "Kuthuparamba",
       "Panoor",
-      "Chakkarakkal"
+      "Chakkarakkal",
+      "Mahe"
     ],
     "context": "a mix of individual house construction on family plots and steady renovation of older properties, with laterite still widely used alongside concrete blocks",
     "demand": "independent houses, compound walls, and renovation of older homes"
@@ -850,6 +851,16 @@ export const constructionTowns: ConstructionTown[] = [
     "access": "reasonable road access for standard tippers",
     "building": "residential building and compound work",
     "note": "Level plots keep excavation modest, so material cost dominates the budget here."
+  },
+  {
+    "slug": "mahe",
+    "name": "Mahe",
+    "districtSlug": "kannur",
+    "districtName": "Kannur",
+    "terrain": "coastal ground with sandy topsoil, as on the neighbouring Thalassery stretch",
+    "access": "compact town streets limit vehicle size, and a delivery crosses the Kerala-Puducherry boundary",
+    "building": "apartments, villas, guest houses and compact commercial units",
+    "note": "Mahe is a Puducherry enclave surrounded by Kannur district, so material moving in crosses a state boundary and the paperwork for a load differs from a delivery within Kerala."
   },
   {
     "slug": "kozhikode-city",
