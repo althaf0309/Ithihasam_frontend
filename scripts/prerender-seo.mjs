@@ -1172,6 +1172,21 @@ function constructionSectionsHtml(route) {
           .join("")}</ul>`
       : "";
 
+  // Named before the service links, so a reader checking whether we reach
+  // their area sees it without scrolling past thirty category links.
+  if (route.constructionNearbyAreas?.length) {
+    parts.push(
+      `<h2>Also covered in ${escapeHtml(route.areaName ?? "this district")}</h2>` +
+        `<p>Ithihasam already serves these areas for home maintenance, and ` +
+        `construction materials and building work are available in them too.</p>` +
+        `<ul>` +
+        route.constructionNearbyAreas
+          .map(([label, href]) => `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`)
+          .join("") +
+        `</ul>`,
+    );
+  }
+
   parts.push(linkBlock("Materials and services", route.constructionLinks));
   parts.push(linkBlock("Districts we cover", route.constructionDistrictLinks));
 

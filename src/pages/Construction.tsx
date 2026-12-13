@@ -10,6 +10,7 @@ import { QuickBookingForm } from "@/components/QuickBookingForm";
 import { RentalGallery } from "@/components/RentalGallery";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { createKeywordSet } from "@/lib/seo";
+import { serviceAreas } from "@/lib/service-areas";
 import {
   buildingServices,
   constructionDistricts,
@@ -374,6 +375,48 @@ export function ConstructionDetail() {
         waPlace={district.name}
       >
         <ServiceGrid districtSlug={district.slug} />
+
+        {/* Areas already served for home maintenance that are not among the
+            48 written-up towns. Nothing visible said construction reached
+            them, so someone searching for a service in Guruvayur found
+            nothing despite it being covered. Names only: no terrain or
+            access claim is made for a place not yet written up. */}
+        {(() => {
+          const nearby = serviceAreas.filter(
+            (area) =>
+              area.district.toLowerCase().startsWith(district.name.toLowerCase()) &&
+              !constructionTowns.some(
+                (town) =>
+                  town.districtSlug === district.slug &&
+                  town.name.toLowerCase() === area.name.toLowerCase(),
+              ),
+          );
+
+          if (!nearby.length) return null;
+
+          return (
+            <>
+              <h2 className="mt-12 text-2xl font-bold text-foreground">
+                Also covered in {district.name}
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Already served for home maintenance. Materials and building work are
+                available here too.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {nearby.map((area) => (
+                  <Link
+                    key={area.slug}
+                    to={`/locations/${area.slug}`}
+                    className="rounded-full border bg-card px-3 py-1.5 text-sm text-foreground transition-colors hover:border-primary"
+                  >
+                    {area.name}
+                  </Link>
+                ))}
+              </div>
+            </>
+          );
+        })()}
 
         <h2 className="mt-12 text-2xl font-bold text-foreground">Towns we cover in {district.name}</h2>
         <p className="mt-1 text-sm text-muted-foreground">

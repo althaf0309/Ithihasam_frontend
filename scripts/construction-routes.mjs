@@ -23,6 +23,7 @@ import {
 } from "./construction-data.mjs";
 import { allTowns, groundFor } from "./construction-towns.mjs";
 import { designCategories } from "./design-data.mjs";
+import { serviceAreas } from "./site-data.mjs";
 
 // Each category names its own icon, which also decides the card image, so a
 // demolition page does not show a stack of cement bags.
@@ -207,6 +208,25 @@ export function constructionRoutes({ businessPhone, siteUrl }) {
           href: `/${TOWN_ENTRY_SERVICE}-${town.slug}`,
           note: town.note,
         })),
+      // Service areas in this district that are not among the 48 towns above.
+      // They already have home-service pages and sit in the page's areaServed
+      // schema, but nothing visible on the construction pages said we cover
+      // them — so someone searching "sand supply Guruvayur" found nothing,
+      // despite Guruvayur being a served area.
+      //
+      // Names only, linking to the area's existing page. No terrain or access
+      // claim is made for a place that has not been written up properly.
+      constructionNearbyAreas: serviceAreas
+        .filter(
+          (area) =>
+            area.district.toLowerCase().startsWith(district.name.toLowerCase()) &&
+            !towns.some(
+              (town) =>
+                town.district.slug === district.slug &&
+                town.name.toLowerCase() === area.name.toLowerCase(),
+            ),
+        )
+        .map((area) => [area.name, `/locations/${area.slug}`]),
       constructionLinks: allCategories.map((s) => [
         `${s.name} in ${district.name}`,
         `/${s.slug}-${district.slug}`,
