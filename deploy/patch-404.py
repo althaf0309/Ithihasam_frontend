@@ -30,13 +30,15 @@ def main():
     original = conf
     changes = []
 
-    # The SPA fallback, in the forms this project has used.
+    # The SPA fallback. The live config and the example in this repo differ
+    # by an optional `$uri/` term, so both are matched rather than only the
+    # shape that happened to be written down.
     fallback = re.compile(
-        r"(try_files\s+\$uri\s+\$uri/index\.html\s+\$uri/\s+)/index\.html\s*;"
+        r"(try_files\s+\$uri\s+\$uri/index\.html\s+(?:\$uri/\s+)?)/index\.html\s*;"
     )
 
     if not fallback.search(conf):
-        if "try_files $uri $uri/index.html $uri/ =404" in conf:
+        if re.search(r"try_files\s+\$uri\s+\$uri/index\.html\s+(?:\$uri/\s+)?=404", conf):
             print("  SPA fallback already returns 404")
         else:
             # Do not guess at an unfamiliar shape: a wrong edit here takes the
@@ -52,7 +54,10 @@ def main():
     if "error_page 404 /404.html" not in conf:
         # Place it inside the server block that holds the site root, just
         # before its closing brace.
-        anchor = conf.rfind("try_files $uri $uri/index.html $uri/ =404;")
+        placed = re.search(
+            r"try_files\s+\$uri\s+\$uri/index\.html\s+(?:\$uri/\s+)?=404\s*;", conf
+        )
+        anchor = placed.end() if placed else -1
         if anchor == -1:
             print("  ! no place to add error_page; left as is")
             return 2
