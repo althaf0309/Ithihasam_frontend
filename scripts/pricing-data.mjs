@@ -134,10 +134,18 @@ export const servicePricing = {
     unit: "job",
     note: "Where a job falls in that range depends on the size of the property, how many bathrooms and kitchens are included, and whether it is a routine deep clean or a first-time or post-construction clean, which takes considerably longer.",
   },
-  // Home cleaning and sofa cleaning are separate, smaller jobs priced
-  // differently from a full deep clean, so they keep the "quoted per job"
-  // wording until their own figures are confirmed.
-  "home-cleaning": { visitCharge: null, from: null, to: null, unit: "job" },
+  // Home cleaning is routine work and is priced below a deep clean, which is
+  // the distinction the pages already draw. sofa-cleaning is a smaller job
+  // again and keeps the "quoted per job" wording until its figures are
+  // confirmed.
+  "home-cleaning": {
+    visitCharge: 0,
+    visitNote: "A team sees the property and confirms the figure before any work is booked.",
+    from: 1500,
+    to: 6000,
+    unit: "job",
+    note: "This is routine cleaning: floors, bathrooms, kitchen surfaces and dusting. Where it falls in the range depends on the size of the property and how many bathrooms are included. A first-time or post-construction clean takes two to three times as long, because built-up grime and construction dust have to come off before normal cleaning starts, and is quoted as a deep clean instead.",
+  },
 
   // --- Pest control ------------------------------------------------------
   // Competitors publish: cockroach from Rs 999; termite from Rs 3,000.
