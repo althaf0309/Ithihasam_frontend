@@ -1083,7 +1083,16 @@ function priceQuestion(route) {
 function sentenceCaseService(name) {
   return name
     .split(" ")
-    .map((word) => (/^[A-Z][A-Z]+$/.test(word.replace(/[^A-Za-z]/g, "")) ? word : word.toLowerCase()))
+    .map((word) => {
+      // A capital anywhere but the first letter means the casing is deliberate
+      // and lowercasing would damage it. This covers all-caps acronyms (AC, TV,
+      // CCTV) and mixed-case names alike: "Wi-Fi" became "wi-fi" under an
+      // all-caps-only test, which reads as a typo in both the price question
+      // and the spoken answer.
+      const letters = word.replace(/[^A-Za-z]/g, "");
+      const hasInnerCapital = /[A-Z]/.test(letters.slice(1));
+      return hasInnerCapital ? word : word.toLowerCase();
+    })
     .join(" ");
 }
 

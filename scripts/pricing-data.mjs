@@ -235,7 +235,14 @@ export const servicePricing = {
     unit: "job",
     note: "The number of cameras is what moves this figure most: a single camera at a gate sits near the bottom, while a typical home setup of three or four cameras with a recorder and storage sits much higher. Camera type, cable runs and the size of the hard drive also count. A quote should state how many cameras, the recorder, and the drive size, because those three decide both the price and how many weeks of footage you keep.",
   },
-  "wifi-setup": { visitCharge: null, from: null, to: null, unit: "job" },
+  "wifi-setup": {
+    visitCharge: 0,
+    visitNote: "The coverage is checked and the figure confirmed before any work is booked.",
+    from: 500,
+    to: 8000,
+    unit: "job",
+    note: "Setting up or repositioning a single router sits at the bottom of the range. Covering a larger house costs more because it needs mesh nodes and sometimes a cable run between floors, and concrete walls here weaken a signal sharply one room away. Before any hardware is suggested, the router is tried in a better position, because that alone fixes a good number of weak-signal complaints at no cost.",
+  },
   "smart-home": { visitCharge: null, from: null, to: null, unit: "job" },
 };
 
