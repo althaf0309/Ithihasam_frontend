@@ -84,7 +84,14 @@ export const servicePricing = {
   // water purifier work, which are priced differently from an AC, so it keeps
   // the "quoted per job" wording rather than inheriting the AC range.
   "appliance-servicing": { visitCharge: null, from: null, to: null, unit: "unit" },
-  "washing-machine-repair": { visitCharge: null, from: null, to: null, unit: "job" },
+  "washing-machine-repair": {
+    visitCharge: 0,
+    visitNote: "A technician checks the machine and confirms the figure before any repair is booked.",
+    from: 400,
+    to: 4000,
+    unit: "job",
+    note: "A drain or filter clear sits at the lower end. Replacement parts move a job up the range, so a drive belt or a door switch costs less than a pump or a control board. Where a repair would approach the price of a comparable new machine, we will say so rather than quote for it.",
+  },
   "refrigerator-repair": { visitCharge: null, from: null, to: null, unit: "job" },
   "tv-repair": { visitCharge: null, from: null, to: null, unit: "job" },
 
