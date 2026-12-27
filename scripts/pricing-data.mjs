@@ -101,10 +101,19 @@ export const servicePricing = {
     unit: "unit",
     note: "A routine service sits at the lower end. Where a job goes higher depends on what the unit needs: a full coil and drain clean, a replacement part, or refrigerant work. The figure is per indoor unit, so a home with several ACs is quoted per unit rather than as one job.",
   },
-  // appliance-servicing also covers fridge, washing machine, microwave and
-  // water purifier work, which are priced differently from an AC, so it keeps
-  // the "quoted per job" wording rather than inheriting the AC range.
-  "appliance-servicing": { visitCharge: null, from: null, to: null, unit: "unit" },
+  // The umbrella over AC, fridge, washing machine, TV, microwave and water
+  // purifier work. Its range deliberately spans the individual ones rather
+  // than inheriting any single appliance's figures: 400 is the floor of the
+  // cheapest (washing machine, fridge, TV) and 6,000 the ceiling of the
+  // dearest (TV), so no specific page contradicts this one.
+  "appliance-servicing": {
+    visitCharge: 0,
+    visitNote: "A technician checks the appliance and confirms the figure before any repair is booked.",
+    from: 400,
+    to: 6000,
+    unit: "job",
+    note: "This range covers the appliances we service: AC, refrigerator, washing machine, television, microwave and water purifier. A cleaning or a small part sits at the lower end, a board or compressor at the upper. Each appliance has its own page with a narrower range, which is the better guide if you already know what has failed. Where a repair would approach the price of a comparable new appliance, we will say so rather than quote for it.",
+  },
   "washing-machine-repair": {
     visitCharge: 0,
     visitNote: "A technician checks the machine and confirms the figure before any repair is booked.",
