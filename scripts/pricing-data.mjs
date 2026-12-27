@@ -158,7 +158,14 @@ export const servicePricing = {
   // IndiaMART shows Kannur painting between Rs 3.50 and Rs 95 per sq ft, a
   // spread wide enough to be useless to a customer. A narrower, honest range
   // for our own work would be genuinely more useful than that.
-  painting: { visitCharge: null, from: null, to: null, unit: "sq ft" },
+  painting: {
+    visitCharge: 0,
+    visitNote: "The walls are measured and a written quote given before any work is booked.",
+    from: 12,
+    to: 35,
+    unit: "sq ft",
+    note: "The rate is per square foot of wall area, not floor area, so a room is measured wall by wall. Where it falls in the range depends on the surface preparation needed, the paint grade, and the number of coats. Fresh plaster and putty work, or covering a dark colour with a light one, take an extra coat. Any quote should state the paint, the number of coats and the preparation, which is what makes two quotes comparable.",
+  },
   "exterior-painting": { visitCharge: null, from: null, to: null, unit: "sq ft" },
 
   // --- Carpentry ---------------------------------------------------------
@@ -230,11 +237,24 @@ export function priceLines(prefix) {
   let range = null;
   if (pricing.from !== null) {
     const unit = pricing.unit ? ` per ${pricing.unit}` : "";
-    range =
-      pricing.to != null
-        ? `Most jobs fall between ${formatRupees(pricing.from)} and ${formatRupees(pricing.to)}${unit}.`
-        : `Typically from ${formatRupees(pricing.from)}${unit}.`;
-    range += " The final figure is confirmed with you before work starts.";
+    // A rate is not a job total. "Most jobs fall between Rs 12 and Rs 35 per
+    // sq ft" reads as though a whole job costs Rs 12, so measured work says
+    // "rate" and names the total as the thing confirmed after measuring.
+    const isRate = pricing.unit === "sq ft";
+
+    if (isRate) {
+      range =
+        pricing.to != null
+          ? `The rate is usually between ${formatRupees(pricing.from)} and ${formatRupees(pricing.to)}${unit}.`
+          : `The rate usually starts at ${formatRupees(pricing.from)}${unit}.`;
+      range += " The area is measured and the total confirmed with you before work starts.";
+    } else {
+      range =
+        pricing.to != null
+          ? `Most jobs fall between ${formatRupees(pricing.from)} and ${formatRupees(pricing.to)}${unit}.`
+          : `Typically from ${formatRupees(pricing.from)}${unit}.`;
+      range += " The final figure is confirmed with you before work starts.";
+    }
   }
 
   return { visit, range, note: pricing.note ?? null };
@@ -252,14 +272,22 @@ export function priceOffer(prefix) {
   const pricing = servicePricing[prefix];
   if (!pricing || pricing.from === null) return null;
 
+  // A per-square-foot figure is a unit rate, not a job total, so it is
+  // published as a UnitPriceSpecification with the unit stated. A plain
+  // PriceSpecification of 12 would claim the whole job costs twelve rupees.
+  const isRate = pricing.unit === "sq ft";
+
   return {
     "@type": "Offer",
     priceCurrency: "INR",
     priceSpecification: {
-      "@type": "PriceSpecification",
+      "@type": isRate ? "UnitPriceSpecification" : "PriceSpecification",
       priceCurrency: "INR",
       minPrice: pricing.from,
       ...(pricing.to != null ? { maxPrice: pricing.to } : {}),
+      // FTK is the UN/CEFACT code for square foot, which is what consumers of
+      // this markup expect rather than the display string.
+      ...(isRate ? { unitCode: "FTK", unitText: "square foot" } : {}),
       valueAddedTaxIncluded: false,
     },
   };
