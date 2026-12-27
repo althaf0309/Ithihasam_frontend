@@ -115,11 +115,42 @@ function extractWeb3FormsMessage(payload: unknown) {
   return "Your enquiry has been sent successfully.";
 }
 
+/**
+ * Where this enquiry is being sent from.
+ *
+ * The page path was already posted to Web3Forms, but Web3Forms only sends an
+ * email — the Django store is the system of record and received neither the
+ * path nor the referrer, so no lead could be traced to one of the site's 3,000+
+ * pages or to the channel that sent the visitor.
+ *
+ * `document.referrer` is read at submit time. It belongs to the document, so it
+ * survives React mounting and client-side route changes within the SPA, and
+ * still reports the site the visitor originally arrived from — which is the
+ * value we want, since that is the channel that sent them. It is empty on a
+ * direct visit, which the server classifies as "direct".
+ *
+ * `source_path` is read at submit time deliberately: it should be the page the
+ * customer was actually on when they sent the enquiry, not the one they landed
+ * on first.
+ */
+function attributionFields() {
+  if (typeof window === "undefined") {
+    return { source_path: "", referrer: "" };
+  }
+
+  return {
+    source_path: window.location.pathname,
+    // Sent whole; the server keeps only the host, so a search or assistant URL
+    // never lands in the database with the visitor's query string attached.
+    referrer: document.referrer || "",
+  };
+}
+
 async function submitToBackend(payload: BookingSubmissionPayload, subject: string) {
   const response = await fetch(`${API_BASE_URL}/contact/`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ ...payload, subject }),
+    body: JSON.stringify({ ...payload, subject, ...attributionFields() }),
   });
 
   const data = await response.json().catch(() => null);

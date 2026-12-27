@@ -1,5 +1,5 @@
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import type { LucideIcon } from "lucide-react";
 import { BUSINESS_PHONE } from "@/lib/site";
@@ -25,6 +25,9 @@ interface Props {
 export function ServiceCard({ title, description, icon: Icon, slug, image, href, ctaLabel }: Props) {
   const { t } = useLang();
   const target = href ?? `/services/${slug}`;
+  // Service cards appear on location, district and service pages alike, so the
+  // page a card was tapped on is what identifies the enquiry, not the card.
+  const { pathname } = useLocation();
 
   return (
     <div className="group relative overflow-hidden rounded-2xl border border-border/50 bg-card shadow-[var(--card-shadow)] transition-all hover:border-primary/30 hover:shadow-[var(--card-shadow-hover)]">
@@ -61,7 +64,7 @@ export function ServiceCard({ title, description, icon: Icon, slug, image, href,
             <a href={`tel:${BUSINESS_PHONE}`}><Phone size={14} /></a>
           </Button>
           <Button size="sm" asChild className="bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90">
-            <a href={whatsappLink({ service: title })} target="_blank" rel="noopener noreferrer"><MessageCircle size={14} /></a>
+            <a href={whatsappLink({ service: title, path: pathname })} target="_blank" rel="noopener noreferrer"><MessageCircle size={14} /></a>
           </Button>
         </div>
       </div>

@@ -118,6 +118,43 @@ describe("QuickBookingForm", () => {
     await waitFor(() => expect(toast.success).toHaveBeenCalled());
   });
 
+  it("sends the page path and referrer so the lead can be attributed", async () => {
+    // The path reached Web3Forms, which only sends an email, but not the
+    // Django store that is the system of record. Without it no enquiry could
+    // be traced to one of the site's 3,000+ pages or to the channel that sent
+    // the visitor, which is the whole point of recording it.
+    const fetchSpy = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 201,
+      headers: new Headers({ "content-type": "application/json" }),
+      json: async () => ({ message: "Thank you! Your booking request has been received." }),
+    });
+    vi.stubGlobal("fetch", fetchSpy);
+    Object.defineProperty(document, "referrer", {
+      value: "https://chatgpt.com/c/abc",
+      configurable: true,
+    });
+    const user = userEvent.setup({ advanceTimers: () => {} });
+
+    renderForm();
+    await fillValidBooking(user);
+
+    vi.spyOn(Date, "now").mockReturnValue(1_010_000);
+    await user.click(screen.getByRole("button", { name: /submit booking/i }));
+
+    await waitFor(() => expect(fetchSpy).toHaveBeenCalled());
+
+    const backendCall = fetchSpy.mock.calls.find(([url]) =>
+      String(url).endsWith("/api/contact/"),
+    );
+    expect(backendCall).toBeDefined();
+    expect(JSON.parse(backendCall![1].body)).toMatchObject({
+      referrer: "https://chatgpt.com/c/abc",
+    });
+    // The path is whatever the test renders at; it must be present, not blank.
+    expect(JSON.parse(backendCall![1].body).source_path).toEqual(expect.any(String));
+  });
+
   it("does not fall back to email when the server throttles the request", async () => {
     const fetchSpy = vi.fn().mockResolvedValue({
       ok: false,

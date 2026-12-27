@@ -132,7 +132,7 @@ export default function Contact() {
                 <p>
                   <span className="font-semibold text-foreground">WhatsApp:</span>{" "}
                   <a
-                    href={whatsappLink()}
+                    href={whatsappLink({ path: "/contact" })}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-whatsapp"

@@ -1,5 +1,5 @@
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useLang } from "@/contexts/LangContext";
 import { footerServiceSlugs, getLocalizedText, serviceCatalogBySlug } from "@/lib/service-catalog";
@@ -8,6 +8,9 @@ import { whatsappLink } from "@/lib/whatsapp";
 
 export function Footer() {
   const { lang, t } = useLang();
+  // The footer WhatsApp button appears on all 3,000+ pages. Without the path,
+  // every chat it opens arrives with no indication of where the customer was.
+  const { pathname } = useLocation();
   const legalLinks = [
     { label: "Privacy Policy", to: "/privacy-policy" },
     { label: "Terms & Conditions", to: "/terms-and-conditions" },
@@ -65,7 +68,7 @@ export function Footer() {
             </li>
             <li className="flex items-center gap-2">
               <MessageCircle size={14} className="text-whatsapp" />
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-whatsapp">
+              <a href={whatsappLink({ path: pathname })} target="_blank" rel="noopener noreferrer" className="hover:text-whatsapp">
                 {t("footer.whatsappUs")}
               </a>
             </li>
