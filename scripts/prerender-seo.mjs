@@ -1027,7 +1027,7 @@ function citableBlocks(route) {
   if (pricing) {
     const parts = [pricing.visit, pricing.range, pricing.note].filter(Boolean);
     blocks.push([
-      `How much does ${route.serviceName ? sentenceCaseService(route.serviceName) : "this service"}${route.areaName ? ` in ${route.areaName}` : ""} cost?`,
+      priceQuestion(route),
       `${parts.join(" ")} ${businessName} quotes per job rather than from a fixed price list, because cost depends on the fault, the materials, and the property. There are no hidden charges.`,
     ]);
   } else {
@@ -1056,6 +1056,22 @@ function citableBlocks(route) {
  * something a reader can actually see on the page. Both read the same source,
  * so they cannot disagree.
  */
+/**
+ * "How much does X cost?" with the verb agreeing with the service name.
+ *
+ * Several template names are plural ("Carpentry Services", "Plumbing
+ * Services"), and a fixed "does" produced "How much does carpentry services in
+ * Thalassery cost?". The question is the heading a reader sees and the string
+ * an assistant quotes, so the agreement has to be right.
+ */
+function priceQuestion(route) {
+  const name = route.serviceName ? sentenceCaseService(route.serviceName) : "this service";
+  const where = route.areaName ? ` in ${route.areaName}` : "";
+  // Plural only when the head noun is: "services" is plural, "service" is not.
+  const plural = /s$/i.test(name) && !/\bservice$/i.test(name);
+  return `How much ${plural ? "do" : "does"} ${name}${where} cost?`;
+}
+
 /**
  * A service name lowercased for use mid-sentence, with acronyms left alone.
  *

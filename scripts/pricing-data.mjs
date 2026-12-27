@@ -148,7 +148,14 @@ export const servicePricing = {
   "exterior-painting": { visitCharge: null, from: null, to: null, unit: "sq ft" },
 
   // --- Carpentry ---------------------------------------------------------
-  carpentry: { visitCharge: null, from: null, to: null, unit: "job" },
+  carpentry: {
+    visitCharge: 0,
+    visitNote: "A carpenter looks at the work and confirms the figure before anything is booked.",
+    from: 500,
+    to: 8000,
+    unit: "job",
+    note: "A single repair sits at the lower end: a door rehung, hinges or drawer channels replaced, a shelf fitted. Jobs move up the range with the amount of new material involved, so a quote for a wardrobe, a kitchen unit or anything built to measure is given after measuring rather than from this range, because the board and fittings are most of the cost.",
+  },
   "furniture-repair": { visitCharge: null, from: null, to: null, unit: "job" },
 
   // --- Roofing and fabrication -------------------------------------------
