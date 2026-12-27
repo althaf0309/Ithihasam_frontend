@@ -240,6 +240,15 @@ export const servicePricing = {
     unit: "job",
     note: "A single repair sits at the lower end: a door rehung, hinges or drawer channels replaced, a shelf fitted. Jobs move up the range with the amount of new material involved, so a quote for a wardrobe, a kitchen unit or anything built to measure is given after measuring rather than from this range, because the board and fittings are most of the cost.",
   },
+  "modular-kitchen-work": {
+    visitCharge: 0,
+    visitNote: "The kitchen is measured and a written quote given before any work is booked.",
+    from: 1500,
+    to: 25000,
+    unit: "job",
+    note: "Repair work sits at the lower end: shutters realigned, hinges or drawer channels replaced, a damaged cabinet section rebuilt. New units and storage carry the upper end, because board and fittings are most of that cost. In a kitchen the material choice matters more than elsewhere, since base units near a sink take damp: marine or BWP-grade plywood holds up where MDF and particle board swell once water reaches the core. A full kitchen is quoted after measuring rather than from this range.",
+  },
+
   "furniture-repair": {
     visitCharge: 0,
     visitNote: "A carpenter looks at the piece and confirms the figure before anything is booked.",
