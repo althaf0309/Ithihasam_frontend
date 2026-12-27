@@ -184,7 +184,14 @@ export const servicePricing = {
     unit: "job",
     note: "A single repair sits at the lower end: a door rehung, hinges or drawer channels replaced, a shelf fitted. Jobs move up the range with the amount of new material involved, so a quote for a wardrobe, a kitchen unit or anything built to measure is given after measuring rather than from this range, because the board and fittings are most of the cost.",
   },
-  "furniture-repair": { visitCharge: null, from: null, to: null, unit: "job" },
+  "furniture-repair": {
+    visitCharge: 0,
+    visitNote: "A carpenter looks at the piece and confirms the figure before anything is booked.",
+    from: 400,
+    to: 6000,
+    unit: "job",
+    note: "A hinge adjusted, a drawer channel replaced or a joint re-glued sits at the lower end. Replacing webbing or foam in a sofa, or rebuilding a frame, moves it up. Solid wood can usually be repaired and refinished; MDF and particle board swell irreversibly once water reaches the core, so a damaged section is replaced rather than repaired, and we will say which you have before quoting.",
+  },
 
   // --- Roofing and fabrication -------------------------------------------
   "roofing-sheet-work": {
