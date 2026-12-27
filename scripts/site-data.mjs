@@ -4,6 +4,8 @@
 // Keep in sync with src/lib/service-areas.ts and src/lib/local-service-pages.ts;
 // scripts/check-seo-data.mjs fails the build if they drift apart.
 
+import { verifiedListingUrls } from "./directory-listings.mjs";
+
 export const siteUrl = "https://ithihasam.in";
 export const businessName = "Ithihasam Home Services";
 export const businessPhone = "+91 94000 96518";
@@ -36,13 +38,16 @@ export const businessGeo = { latitude: 11.7480, longitude: 75.4929 };
  * match this file exactly — mismatched details weaken Maps ranking rather than
  * helping it, and a URL to a profile that does not exist is worse than none.
  */
-export const businessSameAs = [
-  // "https://www.google.com/maps/place/...",   // Google Business Profile
-  // "https://www.facebook.com/...",
-  // "https://www.instagram.com/...",
-  // "https://www.justdial.com/...",
-  // "https://www.sulekha.com/...",
-];
+// Profile URLs that tie this site to its directory listings. Maintained in
+// directory-listings.mjs, which carries the status and notes for each one;
+// only claimed profiles whose details match the values above are published.
+//
+// This was a list of commented-out placeholders, so the live JSON-LD emitted no
+// sameAs at all and nothing connected ithihasam.in to any listing. That matters
+// more than it looks: about half of ChatGPT's local citations come from
+// directories rather than business websites, and sameAs is the link between
+// the two.
+export const businessSameAs = verifiedListingUrls;
 
 export const serviceAreas = [
   {

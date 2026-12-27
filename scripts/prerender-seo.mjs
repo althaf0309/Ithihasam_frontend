@@ -38,6 +38,11 @@ import { policySummary, shouldIndex } from "./index-policy.mjs";
 import { designCategories } from "./design-data.mjs";
 import { allTowns } from "./construction-towns.mjs";
 import { rentalCities, rentalCatalogue, rentalPackages } from "./rental-data.mjs";
+import {
+  directoryListings,
+  pendingListings,
+  verifiedListingUrls,
+} from "./directory-listings.mjs";
 
 // The districts marketed as separate service areas. Mirrors serviceDistricts in
 // src/lib/service-areas.ts; check-seo-data.mjs fails the build if they diverge.
@@ -1674,5 +1679,24 @@ if (rentals.priced < rentals.total) {
   console.warn(
     `  ! ${rentals.total - rentals.priced} rental items have no monthlyRate and were skipped. ` +
       `Fill them in at scripts/rental-data.mjs to publish their pages.`,
+  );
+}
+
+// Directory listings. About half of ChatGPT's local citations come from
+// directories rather than business websites, and `sameAs` is what connects this
+// site to ours. Reported every build so unclaimed profiles stay visible instead
+// of sitting forgotten behind a commented-out placeholder, which is how the
+// live JSON-LD came to carry no sameAs at all.
+console.log(
+  `  directory listings           ${verifiedListingUrls.length}/${directoryListings.length} verified and published in sameAs`,
+);
+if (pendingListings.length) {
+  console.warn(
+    `  ! ${pendingListings.length} listing(s) still to claim or correct: ` +
+      `${pendingListings.map((listing) => listing.name).join(", ")}.`,
+  );
+  console.warn(
+    `    Claim each profile, make its details match scripts/site-data.mjs exactly, ` +
+      `then set url and verified:true in scripts/directory-listings.mjs.`,
   );
 }

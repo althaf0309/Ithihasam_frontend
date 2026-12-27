@@ -23,6 +23,7 @@ import { constructionDistricts, allConstructionServices } from "./construction-d
 import { allTowns, townDetail } from "./construction-towns.mjs";
 import { designCategories } from "./design-data.mjs";
 import { rentalCities } from "./rental-data.mjs";
+import { directoryListings } from "./directory-listings.mjs";
 
 const problems = [];
 
@@ -551,6 +552,58 @@ if (!constructionSource) {
   }
 }
 
+
+// --- Directory listings -----------------------------------------------------
+//
+// These URLs are published in the business's `sameAs`, which is how search
+// engines and AI assistants tie this site to its listings. A `sameAs` entry
+// pointing at a placeholder or a 404 is a claim that does not check out, and
+// cross-listing consistency is what decides whether an assistant cites a
+// business at all. Cheaper to fail the build than to publish a broken claim.
+for (const listing of directoryListings) {
+  const url = listing.url.trim();
+
+  if (!listing.verified) {
+    if (url) {
+      problems.push(
+        `directory listing "${listing.name}" has a url but verified is false. ` +
+          "Set verified:true once the profile is claimed and its details match " +
+          "site-data.mjs, or clear the url.",
+      );
+    }
+    continue;
+  }
+
+  if (!url) {
+    problems.push(
+      `directory listing "${listing.name}" is marked verified but has no url, so ` +
+        "it would be silently dropped from sameAs.",
+    );
+    continue;
+  }
+
+  if (!/^https:\/\/[^\s"<>]+$/.test(url)) {
+    problems.push(
+      `directory listing "${listing.name}" has a url that is not a plain https URL: ${url}`,
+    );
+  }
+
+  if (url.includes("...") || url.includes("example.com")) {
+    problems.push(
+      `directory listing "${listing.name}" still has a placeholder url: ${url}`,
+    );
+  }
+}
+
+const listingUrls = directoryListings
+  .filter((listing) => listing.verified && listing.url.trim())
+  .map((listing) => listing.url.trim());
+const duplicateListingUrls = listingUrls.filter(
+  (url, index) => listingUrls.indexOf(url) !== index,
+);
+for (const url of new Set(duplicateListingUrls)) {
+  problems.push(`directory listing url appears more than once in sameAs: ${url}`);
+}
 
 if (problems.length) {
   console.error("\nSEO route data is out of sync:\n");
