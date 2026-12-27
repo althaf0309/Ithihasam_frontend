@@ -72,7 +72,17 @@ export const servicePricing = {
   // Competitors publish: Rs 399 front-load check-up; Rs 800-4,500 total
   // washing machine repair; Rs 1,000 AC service visit; AC AMC from
   // Rs 2,499/unit/year. Ours stay null until confirmed.
-  "ac-repair": { visitCharge: null, from: null, to: null, unit: "unit" },
+  "ac-repair": {
+    visitCharge: 0,
+    visitNote: "A technician checks the unit and confirms the figure before any work is booked.",
+    from: 500,
+    to: 3500,
+    unit: "unit",
+    note: "A routine service sits at the lower end. Where a job goes higher depends on what the unit needs: a full coil and drain clean, a replacement part, or refrigerant work. The figure is per indoor unit, so a home with several ACs is quoted per unit rather than as one job.",
+  },
+  // appliance-servicing also covers fridge, washing machine, microwave and
+  // water purifier work, which are priced differently from an AC, so it keeps
+  // the "quoted per job" wording rather than inheriting the AC range.
   "appliance-servicing": { visitCharge: null, from: null, to: null, unit: "unit" },
   "washing-machine-repair": { visitCharge: null, from: null, to: null, unit: "job" },
   "refrigerator-repair": { visitCharge: null, from: null, to: null, unit: "job" },

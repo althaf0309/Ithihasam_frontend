@@ -967,7 +967,7 @@ function answerSummary(route) {
   }
 
   const what = route.serviceName
-    ? `${route.serviceName.toLowerCase()}`
+    ? `${sentenceCaseService(route.serviceName)}`
     : "electrical, plumbing, painting, appliance repair, carpentry, roofing, deep cleaning, pest control, and smart home services";
 
   return `${businessName} provides ${what} in ${where}. Bookings are taken by phone or WhatsApp on ${businessPhone}, or through the enquiry form at ${siteUrl}. Typical service hours are 8:00 to 20:00, seven days a week.`;
@@ -1027,7 +1027,7 @@ function citableBlocks(route) {
   if (pricing) {
     const parts = [pricing.visit, pricing.range, pricing.note].filter(Boolean);
     blocks.push([
-      `How much does ${route.serviceName ? route.serviceName.toLowerCase() : "this service"}${route.areaName ? ` in ${route.areaName}` : ""} cost?`,
+      `How much does ${route.serviceName ? sentenceCaseService(route.serviceName) : "this service"}${route.areaName ? ` in ${route.areaName}` : ""} cost?`,
       `${parts.join(" ")} ${businessName} quotes per job rather than from a fixed price list, because cost depends on the fault, the materials, and the property. There are no hidden charges.`,
     ]);
   } else {
@@ -1056,6 +1056,21 @@ function citableBlocks(route) {
  * something a reader can actually see on the page. Both read the same source,
  * so they cannot disagree.
  */
+/**
+ * A service name lowercased for use mid-sentence, with acronyms left alone.
+ *
+ * Plain toLowerCase turned "AC Repair" into "ac repair", which reads as a typo
+ * in "How much does ac repair in Thrissur cost?" and in the speakable answer.
+ * Any all-caps run of two or more letters is an acronym here (AC, TV, CCTV,
+ * MS), so it is preserved while the rest of the name is lowercased.
+ */
+function sentenceCaseService(name) {
+  return name
+    .split(" ")
+    .map((word) => (/^[A-Z][A-Z]+$/.test(word.replace(/[^A-Za-z]/g, "")) ? word : word.toLowerCase()))
+    .join(" ");
+}
+
 function priceHtml(route) {
   if (!route.pricePrefix) return "";
 
