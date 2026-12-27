@@ -166,7 +166,14 @@ export const servicePricing = {
     unit: "sq ft",
     note: "The rate is per square foot of wall area, not floor area, so a room is measured wall by wall. Where it falls in the range depends on the surface preparation needed, the paint grade, and the number of coats. Fresh plaster and putty work, or covering a dark colour with a light one, take an extra coat. Any quote should state the paint, the number of coats and the preparation, which is what makes two quotes comparable.",
   },
-  "exterior-painting": { visitCharge: null, from: null, to: null, unit: "sq ft" },
+  "exterior-painting": {
+    visitCharge: 0,
+    visitNote: "The walls are measured and a written quote given before any work is booked.",
+    from: 15,
+    to: 40,
+    unit: "sq ft",
+    note: "Exterior rates sit above interior ones because the surface takes sun and driving rain, so preparation and coating matter more: crack filling, a weatherproof or waterproof coating, and access to upper walls all move the figure within the range. South and west walls weather fastest, so one elevation sometimes needs more preparation than the rest.",
+  },
 
   // --- Carpentry ---------------------------------------------------------
   carpentry: {
