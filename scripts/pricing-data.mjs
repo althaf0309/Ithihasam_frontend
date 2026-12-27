@@ -243,7 +243,14 @@ export const servicePricing = {
     unit: "job",
     note: "Setting up or repositioning a single router sits at the bottom of the range. Covering a larger house costs more because it needs mesh nodes and sometimes a cable run between floors, and concrete walls here weaken a signal sharply one room away. Before any hardware is suggested, the router is tried in a better position, because that alone fixes a good number of weak-signal complaints at no cost.",
   },
-  "smart-home": { visitCharge: null, from: null, to: null, unit: "job" },
+  "smart-home": {
+    visitCharge: 0,
+    visitNote: "The property is surveyed and a written quote given before any work is booked.",
+    from: 1000,
+    to: 20000,
+    unit: "job",
+    note: "A single smart lock, doorbell or a few smart switches sits at the bottom of the range. Automating a whole house costs more because it needs a hub, wiring changes at the switchboard, and devices in every room. Worth deciding at the start: devices with local control and a physical override keep working during a power cut or an internet outage, which matters more here than the feature list.",
+  },
 };
 
 /** Indian-format rupees: 18499 -> "Rs 18,499". */
