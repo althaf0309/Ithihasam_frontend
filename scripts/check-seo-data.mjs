@@ -25,6 +25,7 @@ import { designCategories } from "./design-data.mjs";
 import { rentalCities } from "./rental-data.mjs";
 import { directoryListings } from "./directory-listings.mjs";
 import { symptomFaqs } from "./symptom-faqs.mjs";
+import { servicePricing } from "./pricing-data.mjs";
 
 const problems = [];
 
@@ -639,6 +640,77 @@ for (const prefix of Object.keys(symptomFaqs)) {
       problems.push(
         `symptom FAQ answer for "${prefix}" is too short to be useful (${answer.trim().length} chars): "${question}"`,
       );
+    }
+  }
+}
+
+// --- Published prices -------------------------------------------------------
+//
+// A price here becomes a figure a customer reads and a number in the Offer
+// markup, so a mistake is a commitment the business never agreed to. These
+// checks are deliberately strict: a wrong price is worse than no price, and
+// the whole file is designed so that nulls publish nothing at all.
+const PRICE_UNITS = new Set(["job", "visit", "unit", "sq ft", "room", "year"]);
+
+for (const [prefix, pricing] of Object.entries(servicePricing)) {
+  if (!templatePrefixes.has(prefix)) {
+    problems.push(
+      `pricing key "${prefix}" is not a localTemplates prefix, so its figures ` +
+        "would never be shown. Check the spelling in scripts/pricing-data.mjs.",
+    );
+    continue;
+  }
+
+  if (duplicateTemplateCanonicals[prefix]) {
+    problems.push(
+      `pricing key "${prefix}" is a synonym of "${duplicateTemplateCanonicals[prefix]}". ` +
+        "Price the primary prefix instead, or the two pages could show different " +
+        "figures for the same work.",
+    );
+  }
+
+  const { visitCharge, from, to, unit, note, visitNote } = pricing;
+
+  for (const [field, value] of [["visitCharge", visitCharge], ["from", from], ["to", to]]) {
+    if (value === null || value === undefined) continue;
+    if (typeof value !== "number" || !Number.isFinite(value)) {
+      problems.push(`pricing "${prefix}" has a non-numeric ${field}: ${JSON.stringify(value)}`);
+    } else if (value < 0) {
+      problems.push(`pricing "${prefix}" has a negative ${field}: ${value}`);
+    } else if (!Number.isInteger(value) && field !== "from" && field !== "to") {
+      problems.push(`pricing "${prefix}" has a fractional ${field}: ${value}`);
+    }
+  }
+
+  // A maximum below the minimum would render "between Rs 5,000 and Rs 900".
+  if (from != null && to != null && to < from) {
+    problems.push(`pricing "${prefix}" has to (${to}) below from (${from}).`);
+  }
+
+  // A to with no from publishes nothing, so the figure was entered in vain.
+  if (from === null && to != null) {
+    problems.push(
+      `pricing "${prefix}" has a "to" but no "from", so no price would be published.`,
+    );
+  }
+
+  // The unit is printed straight into a sentence ("per sq ft"), so a typo is
+  // visible to customers.
+  if (unit !== undefined && !PRICE_UNITS.has(unit)) {
+    problems.push(
+      `pricing "${prefix}" has an unrecognised unit "${unit}". Use one of: ` +
+        `${[...PRICE_UNITS].join(", ")}.`,
+    );
+  }
+
+  for (const [field, text] of [["note", note], ["visitNote", visitNote]]) {
+    if (text === undefined || text === null) continue;
+    if (typeof text !== "string" || !text.trim()) {
+      problems.push(`pricing "${prefix}" has an empty ${field}.`);
+    } else if (!/[.!?]$/.test(text.trim())) {
+      // These are concatenated into a paragraph, so a missing stop runs two
+      // sentences together.
+      problems.push(`pricing "${prefix}" ${field} does not end with a full stop: "${text}"`);
     }
   }
 }

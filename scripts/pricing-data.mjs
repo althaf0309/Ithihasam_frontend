@@ -1,0 +1,199 @@
+/**
+ * Published price guidance, per service.
+ *
+ * Why this matters
+ * ----------------
+ * Every competitor found in the keyword research publishes figures. DeepCare
+ * lists deep cleaning from Rs 5,499, Taskmario Rs 6/sq ft, Vinergy a Rs 1,000
+ * service visit, IPCC cockroach work from Rs 999 and termite from Rs 3,000, and
+ * a local listing a Rs 399 washing machine check-up. The site answers "how is
+ * the price decided?" with "we quote per job", which beside a number reads as
+ * evasive, and a visitor comparing three providers has nothing to compare.
+ *
+ * Publishing a range should also raise the enquiry-to-job rate rather than just
+ * traffic, because someone who calls already knowing the rough figure is a
+ * better lead. That matters here: the contact rate fell from 27.9% to 17.4%.
+ *
+ * The rule this file enforces
+ * ---------------------------
+ * NOTHING IS INVENTED. Every field starts null, and a service with no figures
+ * publishes exactly what it publishes today — no price block, no price in the
+ * schema, and the existing "quoted per job" answer unchanged. A made-up price
+ * is worse than no price: it is a quote the business has not agreed to, it
+ * reaches customers as a commitment, and Google penalises structured data whose
+ * price does not match the page.
+ *
+ * So these stay null until the owner supplies real numbers. The build reports
+ * how many are filled, the same way it reports unpriced rental items.
+ *
+ * How to fill one in
+ * ------------------
+ *   visitCharge   Rupees for a technician to attend and diagnose, as a number.
+ *                 0 means genuinely free. null means not published.
+ *   visitNote     One line on when the charge is waived or applied.
+ *   from          Typical starting figure for the commonest job, in rupees.
+ *   to            Upper end of the typical range. Omit for an open-ended job.
+ *   unit          What the figure is per: "job", "visit", "unit", "sq ft",
+ *                 "room", "year". Shown to the reader, so keep it plain.
+ *   note          What moves the price within the range. This is the part
+ *                 customers actually want, so it is worth more than the number.
+ *
+ * A range must be honest about being a range: `from` without `to` reads as a
+ * starting price, and that is fine when the work genuinely varies. What is not
+ * fine is a `from` that no real job has ever cost.
+ */
+
+/**
+ * @typedef {object} ServicePricing
+ * @property {number|null} visitCharge
+ * @property {string} [visitNote]
+ * @property {number|null} from
+ * @property {number|null} [to]
+ * @property {string} [unit]
+ * @property {string} [note]
+ */
+
+/**
+ * Keyed by localTemplates prefix, so a price can differ between, say,
+ * `ac-repair` and `appliance-servicing` even though both sit under the same
+ * parent service.
+ *
+ * @type {Record<string, ServicePricing>}
+ */
+export const servicePricing = {
+  // --- Electrical --------------------------------------------------------
+  electrician: { visitCharge: null, from: null, to: null, unit: "job" },
+  "electrical-plumbing": { visitCharge: null, from: null, to: null, unit: "job" },
+
+  // --- Plumbing ----------------------------------------------------------
+  plumber: { visitCharge: null, from: null, to: null, unit: "job" },
+
+  // --- Appliances --------------------------------------------------------
+  // Competitors publish: Rs 399 front-load check-up; Rs 800-4,500 total
+  // washing machine repair; Rs 1,000 AC service visit; AC AMC from
+  // Rs 2,499/unit/year. Ours stay null until confirmed.
+  "ac-repair": { visitCharge: null, from: null, to: null, unit: "unit" },
+  "appliance-servicing": { visitCharge: null, from: null, to: null, unit: "unit" },
+  "washing-machine-repair": { visitCharge: null, from: null, to: null, unit: "job" },
+  "refrigerator-repair": { visitCharge: null, from: null, to: null, unit: "job" },
+  "tv-repair": { visitCharge: null, from: null, to: null, unit: "job" },
+
+  // --- Cleaning ----------------------------------------------------------
+  // Competitors publish: deep clean from Rs 5,499; Rs 6/sq ft; a 4-5 BHK villa
+  // deep clean at Rs 18,499.
+  "deep-cleaning": { visitCharge: null, from: null, to: null, unit: "job" },
+  "home-cleaning": { visitCharge: null, from: null, to: null, unit: "job" },
+
+  // --- Pest control ------------------------------------------------------
+  // Competitors publish: cockroach from Rs 999; termite from Rs 3,000.
+  "pest-control": { visitCharge: null, from: null, to: null, unit: "job" },
+  "termite-control": { visitCharge: null, from: null, to: null, unit: "job" },
+
+  // --- Painting ----------------------------------------------------------
+  // IndiaMART shows Kannur painting between Rs 3.50 and Rs 95 per sq ft, a
+  // spread wide enough to be useless to a customer. A narrower, honest range
+  // for our own work would be genuinely more useful than that.
+  painting: { visitCharge: null, from: null, to: null, unit: "sq ft" },
+  "exterior-painting": { visitCharge: null, from: null, to: null, unit: "sq ft" },
+
+  // --- Carpentry ---------------------------------------------------------
+  carpentry: { visitCharge: null, from: null, to: null, unit: "job" },
+  "furniture-repair": { visitCharge: null, from: null, to: null, unit: "job" },
+
+  // --- Roofing and fabrication -------------------------------------------
+  "roofing-sheet-work": { visitCharge: null, from: null, to: null, unit: "sq ft" },
+  fabrication: { visitCharge: null, from: null, to: null, unit: "sq ft" },
+
+  // --- Smart home --------------------------------------------------------
+  "cctv-installation": { visitCharge: null, from: null, to: null, unit: "job" },
+  "wifi-setup": { visitCharge: null, from: null, to: null, unit: "job" },
+  "smart-home": { visitCharge: null, from: null, to: null, unit: "job" },
+};
+
+/** Indian-format rupees: 18499 -> "Rs 18,499". */
+export function formatRupees(amount) {
+  // Indian grouping is 3 then 2s, so Intl is used rather than toLocaleString
+  // with a default locale, which would group as thousands and read wrong here.
+  return `₹${new Intl.NumberFormat("en-IN").format(amount)}`;
+}
+
+/**
+ * Whether anything about this service's price can be published.
+ *
+ * A visit charge alone is publishable and genuinely useful — it is the first
+ * question most callers ask — so this does not require a full range.
+ */
+export function hasPublishablePrice(prefix) {
+  const pricing = servicePricing[prefix];
+  if (!pricing) return false;
+  return pricing.visitCharge !== null || pricing.from !== null;
+}
+
+/**
+ * A reader-facing price line, or null when nothing is published.
+ *
+ * Deliberately plain. A price presented with more confidence than it deserves
+ * is the thing that turns into a complaint on the doorstep, so the wording
+ * stays "typical" and "confirmed before work starts" rather than implying a
+ * fixed quote.
+ *
+ * @param {string} prefix
+ * @returns {{ visit: string|null, range: string|null, note: string|null }|null}
+ */
+export function priceLines(prefix) {
+  const pricing = servicePricing[prefix];
+  if (!pricing || !hasPublishablePrice(prefix)) return null;
+
+  let visit = null;
+  if (pricing.visitCharge !== null) {
+    visit =
+      pricing.visitCharge === 0
+        ? "There is no charge for a technician to attend and assess the work."
+        : `A visit and inspection charge of ${formatRupees(pricing.visitCharge)} applies.`;
+    if (pricing.visitNote) visit += ` ${pricing.visitNote}`;
+  }
+
+  let range = null;
+  if (pricing.from !== null) {
+    const unit = pricing.unit ? ` per ${pricing.unit}` : "";
+    range =
+      pricing.to != null
+        ? `Most jobs fall between ${formatRupees(pricing.from)} and ${formatRupees(pricing.to)}${unit}.`
+        : `Typically from ${formatRupees(pricing.from)}${unit}.`;
+    range += " The final figure is confirmed with you before work starts.";
+  }
+
+  return { visit, range, note: pricing.note ?? null };
+}
+
+/**
+ * The Offer fields for a service's schema, or null when no price is published.
+ *
+ * schema.org wants a number, so a range becomes a PriceSpecification with a
+ * minimum and maximum rather than a string. Publishing a price here that the
+ * page does not show is a structured-data mismatch, so this reads from the
+ * same source as the visible block and returns null in exactly the same cases.
+ */
+export function priceOffer(prefix) {
+  const pricing = servicePricing[prefix];
+  if (!pricing || pricing.from === null) return null;
+
+  return {
+    "@type": "Offer",
+    priceCurrency: "INR",
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      priceCurrency: "INR",
+      minPrice: pricing.from,
+      ...(pricing.to != null ? { maxPrice: pricing.to } : {}),
+      valueAddedTaxIncluded: false,
+    },
+  };
+}
+
+/** Coverage, for the build report. */
+export const pricingCoverage = {
+  total: Object.keys(servicePricing).length,
+  priced: Object.keys(servicePricing).filter(hasPublishablePrice).length,
+  unpriced: Object.keys(servicePricing).filter((prefix) => !hasPublishablePrice(prefix)),
+};

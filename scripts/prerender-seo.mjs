@@ -44,6 +44,7 @@ import {
   verifiedListingUrls,
 } from "./directory-listings.mjs";
 import { symptomFaqCoverage, symptomFaqsFor } from "./symptom-faqs.mjs";
+import { priceLines, priceOffer, pricingCoverage } from "./pricing-data.mjs";
 
 // The districts marketed as separate service areas. Mirrors serviceDistricts in
 // src/lib/service-areas.ts; check-seo-data.mjs fails the build if they diverge.
@@ -266,6 +267,9 @@ function localRoutes() {
         // does not publish ~90 near-identical pages as independent candidates.
         canonicalOverride: primaryPrefix ? `/${primaryPrefix}-${area.slug}` : undefined,
         isLocalServicePage: true,
+        // Which pricing entry applies. A synonym page resolves to its primary
+        // so the two cannot show different figures for the same work.
+        pricePrefix: primaryPrefix ?? prefix,
         title: `${serviceName} in ${area.name} | Ithihasam`,
         description: `Book ${lower} in ${area.name} with Ithihasam. Doorstep support for ${jobs.slice(0, 3).join(", ")} across ${area.district}.`,
         h1: `${serviceName} in ${area.name}`,
@@ -774,6 +778,12 @@ function jsonLd(route) {
       areaServed: route.areaName
         ? [{ "@type": "City", name: route.areaName }, { "@type": "AdministrativeArea", name: route.district ?? "Kannur district" }]
         : serviceAreas.map((area) => ({ "@type": "City", name: area.name })),
+      // Only emitted when a real range has been supplied. priceOffer reads the
+      // same source as the visible price block and returns null in the same
+      // cases, so the markup cannot claim a price the page does not show.
+      ...(route.pricePrefix && priceOffer(route.pricePrefix)
+        ? { offers: { ...priceOffer(route.pricePrefix), url: canonical } }
+        : {}),
       ...(route.items?.length
         ? {
             hasOfferCatalog: {
@@ -1003,10 +1013,29 @@ function citableBlocks(route) {
     ]);
   }
 
-  blocks.push([
-    `How is the price decided?`,
-    `${businessName} quotes per job rather than from a fixed price list, because cost depends on the fault, the materials, and the property. Scope and charges are confirmed with you before work starts, and any visit or inspection fee is stated upfront. There are no hidden charges.`,
-  ]);
+  // The price answer, with real figures where the owner has supplied them.
+  //
+  // Competitors publish numbers (a Rs 5,499 deep clean, a Rs 999 cockroach
+  // treatment, a Rs 399 check-up), so "we quote per job" on its own reads as
+  // evasive beside them, and a visitor comparing providers has nothing to
+  // compare. Where nothing has been supplied this falls back to exactly the
+  // sentence that was here before: an invented figure is a commitment the
+  // business never agreed to, and a schema price that disagrees with the page
+  // is a structured-data mismatch.
+  const pricing = route.pricePrefix ? priceLines(route.pricePrefix) : null;
+
+  if (pricing) {
+    const parts = [pricing.visit, pricing.range, pricing.note].filter(Boolean);
+    blocks.push([
+      `How much does ${route.serviceName ? route.serviceName.toLowerCase() : "this service"}${route.areaName ? ` in ${route.areaName}` : ""} cost?`,
+      `${parts.join(" ")} ${businessName} quotes per job rather than from a fixed price list, because cost depends on the fault, the materials, and the property. There are no hidden charges.`,
+    ]);
+  } else {
+    blocks.push([
+      `How is the price decided?`,
+      `${businessName} quotes per job rather than from a fixed price list, because cost depends on the fault, the materials, and the property. Scope and charges are confirmed with you before work starts, and any visit or inspection fee is stated upfront. There are no hidden charges.`,
+    ]);
+  }
 
   return blocks;
 }
@@ -1019,6 +1048,28 @@ function citableBlocks(route) {
  * searches for the occasion rather than for any one trade. Ithihasam covers all
  * three with one team, so the occasion is worth naming on the page.
  */
+/**
+ * The visible price guidance block, or "" when nothing is published.
+ *
+ * Rendered separately from the FAQ answer because a figure buried in a
+ * paragraph is easy to miss, and because the schema's Offer must correspond to
+ * something a reader can actually see on the page. Both read the same source,
+ * so they cannot disagree.
+ */
+function priceHtml(route) {
+  if (!route.pricePrefix) return "";
+
+  const pricing = priceLines(route.pricePrefix);
+  if (!pricing) return "";
+
+  const rows = [pricing.visit, pricing.range, pricing.note]
+    .filter(Boolean)
+    .map((line) => `<p>${escapeHtml(line)}</p>`)
+    .join("");
+
+  return `<h2>What this usually costs</h2>${rows}`;
+}
+
 function bundlesHtml(route) {
   const where = route.areaName ?? "your area";
 
@@ -1291,6 +1342,7 @@ function contentFor(route) {
       <address>${escapeHtml(businessAddress)}, ${escapeHtml(businessRegion)}, India</address>
       ${route.parentServicePath ? `<p><a href="${escapeHtml(route.parentServicePath)}">View the main service page</a></p>` : ""}
       ${route.isLocation ? bundlesHtml(route) : ""}
+      ${priceHtml(route)}
       <h2>Common questions</h2>
       ${citableBlocks(route)
         .map(([question, answer]) => `<h3>${escapeHtml(question)}</h3><p class="seo-citable">${escapeHtml(answer)}</p>`)
@@ -1724,3 +1776,26 @@ console.log(
   `  symptom FAQs                 ${symptomFaqCoverage.questions} answers across ` +
     `${symptomFaqCoverage.prefixes} of ${localTemplates.length} local templates`,
 );
+
+// Published prices. Every competitor found in the keyword research publishes
+// figures; this site answers "how is the price decided?" with "we quote per
+// job", which reads as evasive beside a number. Nothing is invented, so this
+// stays at 0 until the owner supplies real figures.
+console.log(
+  `  published prices             ${pricingCoverage.priced}/${pricingCoverage.total} services`,
+);
+if (pricingCoverage.priced === 0) {
+  console.warn(
+    `  ! No prices published. Competitors show a Rs 5,499 deep clean, a Rs 999 ` +
+      `cockroach treatment and a Rs 399 check-up; this site shows none.`,
+  );
+  console.warn(
+    `    Fill in visitCharge and from/to at scripts/pricing-data.mjs. Pages ` +
+      `without figures keep the existing "quoted per job" wording.`,
+  );
+} else if (pricingCoverage.unpriced.length) {
+  console.warn(
+    `  ! ${pricingCoverage.unpriced.length} service(s) still unpriced: ` +
+      `${pricingCoverage.unpriced.join(", ")}.`,
+  );
+}
