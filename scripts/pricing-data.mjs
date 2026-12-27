@@ -73,7 +73,14 @@ export const servicePricing = {
   "electrical-plumbing": { visitCharge: null, from: null, to: null, unit: "job" },
 
   // --- Plumbing ----------------------------------------------------------
-  plumber: { visitCharge: null, from: null, to: null, unit: "job" },
+  plumber: {
+    visitCharge: 0,
+    visitNote: "A plumber checks the fault and confirms the figure before any work is booked.",
+    from: 300,
+    to: 5000,
+    unit: "job",
+    note: "A single fitting sits at the lower end: a tap washer or cartridge, a flush valve seal, a trap cleared. Jobs move up the range with the number of fittings and how much pipe has to be opened up, so a concealed leak inside a wall or floor is quoted after it has been traced rather than from this range.",
+  },
 
   // --- Appliances --------------------------------------------------------
   // Competitors publish: Rs 399 front-load check-up; Rs 800-4,500 total
