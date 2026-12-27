@@ -267,6 +267,15 @@ export const servicePricing = {
     unit: "sq ft",
     note: "The rate covers the sheet and the fixing, which is why it sits well above a painting rate. Where it falls in the range depends on the sheet chosen and its coating, the supporting structure needed, and the height and access of the roof. A leak repair or a few replaced fixings is quoted as a job rather than by area.",
   },
+  "steel-fabrication": {
+    visitCharge: 0,
+    visitNote: "The opening or the run is measured and a written quote given before any work is booked.",
+    from: 50,
+    to: 90,
+    unit: "sq ft",
+    note: "Mild steel sits at the lower end of the general fabrication range, which is why this rate stops below it. Section thickness and the amount of design work in a grill or railing move the figure most. Steel is stronger than aluminium for the same section and costs less, but it rusts, so the coating is what decides how long the work lasts: welding scale has to come off and a proper primer go on before paint, and hollow sections need a drain hole or they corrode from the inside out.",
+  },
+
   fabrication: {
     visitCharge: 0,
     visitNote: "The opening or the run is measured and a written quote given before any work is booked.",
