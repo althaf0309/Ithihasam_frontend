@@ -81,7 +81,17 @@ export const servicePricing = {
   // --- Cleaning ----------------------------------------------------------
   // Competitors publish: deep clean from Rs 5,499; Rs 6/sq ft; a 4-5 BHK villa
   // deep clean at Rs 18,499.
-  "deep-cleaning": { visitCharge: null, from: null, to: null, unit: "job" },
+  "deep-cleaning": {
+    visitCharge: 0,
+    visitNote: "A team visits to see the property and confirm the figure before any work is booked.",
+    from: 4000,
+    to: 15000,
+    unit: "job",
+    note: "Where a job falls in that range depends on the size of the property, how many bathrooms and kitchens are included, and whether it is a routine deep clean or a first-time or post-construction clean, which takes considerably longer.",
+  },
+  // Home cleaning and sofa cleaning are separate, smaller jobs priced
+  // differently from a full deep clean, so they keep the "quoted per job"
+  // wording until their own figures are confirmed.
   "home-cleaning": { visitCharge: null, from: null, to: null, unit: "job" },
 
   // --- Pest control ------------------------------------------------------
@@ -146,9 +156,11 @@ export function priceLines(prefix) {
 
   let visit = null;
   if (pricing.visitCharge !== null) {
+    // Deliberately not "technician": the same sentence runs on cleaning and
+    // painting pages, where a cleaning team or a supervisor attends instead.
     visit =
       pricing.visitCharge === 0
-        ? "There is no charge for a technician to attend and assess the work."
+        ? "There is no charge for the visit to assess the work."
         : `A visit and inspection charge of ${formatRupees(pricing.visitCharge)} applies.`;
     if (pricing.visitNote) visit += ` ${pricing.visitNote}`;
   }
