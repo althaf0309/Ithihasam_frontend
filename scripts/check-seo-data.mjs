@@ -24,6 +24,7 @@ import { allTowns, townDetail } from "./construction-towns.mjs";
 import { designCategories } from "./design-data.mjs";
 import { rentalCities } from "./rental-data.mjs";
 import { directoryListings } from "./directory-listings.mjs";
+import { symptomFaqs } from "./symptom-faqs.mjs";
 
 const problems = [];
 
@@ -603,6 +604,43 @@ const duplicateListingUrls = listingUrls.filter(
 );
 for (const url of new Set(duplicateListingUrls)) {
   problems.push(`directory listing url appears more than once in sameAs: ${url}`);
+}
+
+// --- Symptom FAQs -----------------------------------------------------------
+//
+// Keyed by localTemplates prefix. A typo here fails silently: the page simply
+// keeps its generic FAQs and nobody notices the answers never shipped.
+const templatePrefixes = new Set(localTemplates.map(([prefix]) => prefix));
+for (const prefix of Object.keys(symptomFaqs)) {
+  if (!templatePrefixes.has(prefix)) {
+    problems.push(
+      `symptom FAQ key "${prefix}" is not a localTemplates prefix, so its answers ` +
+        "would never be rendered. Check the spelling in scripts/symptom-faqs.mjs.",
+    );
+    continue;
+  }
+
+  // A synonym prefix canonicalises to a primary and publishes no FAQPage
+  // markup, so answers written against it would never reach a reader.
+  if (duplicateTemplateCanonicals[prefix]) {
+    problems.push(
+      `symptom FAQ key "${prefix}" is a synonym of "${duplicateTemplateCanonicals[prefix]}", ` +
+        "which canonicalises elsewhere. Move the answers to the primary prefix.",
+    );
+  }
+
+  for (const [question, answer] of symptomFaqs[prefix]) {
+    if (!question.trim().endsWith("?")) {
+      problems.push(`symptom FAQ for "${prefix}" is not phrased as a question: "${question}"`);
+    }
+    // These are extracted verbatim by AI assistants, so a one-line answer is
+    // worse than none: it occupies the slot without answering anything.
+    if (answer.trim().length < 120) {
+      problems.push(
+        `symptom FAQ answer for "${prefix}" is too short to be useful (${answer.trim().length} chars): "${question}"`,
+      );
+    }
+  }
 }
 
 if (problems.length) {

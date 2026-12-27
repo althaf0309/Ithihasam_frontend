@@ -43,6 +43,7 @@ import {
   pendingListings,
   verifiedListingUrls,
 } from "./directory-listings.mjs";
+import { symptomFaqCoverage, symptomFaqsFor } from "./symptom-faqs.mjs";
 
 // The districts marketed as separate service areas. Mirrors serviceDistricts in
 // src/lib/service-areas.ts; check-seo-data.mjs fails the build if they diverge.
@@ -290,7 +291,21 @@ function localRoutes() {
         ]),
         areaHubPath: `/locations/${area.slug}`,
         breadcrumbs: [["Home", "/"], ["Services", "/services"], [parent?.name ?? serviceName, `/services/${parentSlug}`], [`${serviceName} in ${area.name}`, `/${prefix}-${area.slug}`]],
+        // Symptom questions first, then the location and booking ones.
+        //
+        // Two of the generic four were identical on all 2,891 local pages and
+        // the other two only swapped a town name, so sibling pages measured
+        // 72% similar and Search Console reported 555 of them as "Duplicate,
+        // Google chose different canonical". These answers are about the fault
+        // rather than the town, which is what makes the pages distinct, and
+        // the questions are the phrases customers actually type — the job
+        // strings were already on the page as bullets, where nothing matched a
+        // question and nothing answered it.
+        //
+        // A synonym page canonicalises to its primary and does not publish
+        // FAQPage markup, so it does not need the extra weight in its HTML.
         faqs: [
+          ...(primaryPrefix ? [] : symptomFaqsFor(prefix, area.slug)),
           [
             `What makes ${lower} in ${area.name} different?`,
             `Work in ${area.name} is shaped by the local property mix: ${area.propertyMix ?? "mostly independent homes"}. ${localConditions(area)[0]}`,
@@ -1700,3 +1715,12 @@ if (pendingListings.length) {
       `then set url and verified:true in scripts/directory-listings.mjs.`,
   );
 }
+
+// Symptom FAQs. These carry the phrasing customers actually search ("why does
+// my MCB keep tripping") and, because the answers are about the fault rather
+// than the town, they are what stops sibling local pages reading as the same
+// page with a name swapped.
+console.log(
+  `  symptom FAQs                 ${symptomFaqCoverage.questions} answers across ` +
+    `${symptomFaqCoverage.prefixes} of ${localTemplates.length} local templates`,
+);
