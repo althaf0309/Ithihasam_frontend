@@ -197,6 +197,15 @@ export const servicePricing = {
     unit: "sq ft",
     note: "The rate is per square foot of wall area, not floor area, so a room is measured wall by wall. Where it falls in the range depends on the surface preparation needed, the paint grade, and the number of coats. Fresh plaster and putty work, or covering a dark colour with a light one, take an extra coat. Any quote should state the paint, the number of coats and the preparation, which is what makes two quotes comparable.",
   },
+  "interior-painting": {
+    visitCharge: 0,
+    visitNote: "The walls are measured and a written quote given before any work is booked.",
+    from: 10,
+    to: 30,
+    unit: "sq ft",
+    note: "Interior rates sit below exterior ones because the surface is sheltered and needs less weatherproofing. Where it falls in the range depends on the putty and primer work needed, the paint grade, and the number of coats. A repaint over a sound existing surface sits at the lower end; fresh plaster, or covering a dark colour with a light one, takes an extra coat.",
+  },
+
   "exterior-painting": {
     visitCharge: 0,
     visitNote: "The walls are measured and a written quote given before any work is booked.",
