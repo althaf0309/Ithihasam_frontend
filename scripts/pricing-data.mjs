@@ -114,7 +114,14 @@ export const servicePricing = {
     unit: "job",
     note: "A coil clean, a door seal or a blocked defrost drain sits at the lower end. Replacement parts move a job up the range, so a fan or a thermostat costs less than a compressor. Where a repair would approach the price of a comparable new fridge, we will say so rather than quote for it.",
   },
-  "tv-repair": { visitCharge: null, from: null, to: null, unit: "job" },
+  "tv-repair": {
+    visitCharge: 0,
+    visitNote: "A technician checks the set and confirms the figure before any repair is booked.",
+    from: 400,
+    to: 6000,
+    unit: "job",
+    note: "A loose connection, a wall mount or a setup job sits at the lower end. Board-level work moves it up: a power board or a backlight strip is a routine repair, while a cracked or internally failed panel is most of the cost of the television and is usually not worth repairing. We will tell you which of the two it is before any work starts.",
+  },
 
   // --- Cleaning ----------------------------------------------------------
   // Competitors publish: deep clean from Rs 5,499; Rs 6/sq ft; a 4-5 BHK villa
