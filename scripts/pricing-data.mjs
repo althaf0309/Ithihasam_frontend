@@ -151,9 +151,17 @@ export const servicePricing = {
     note: "Where a job falls in that range depends on the size of the property, how many bathrooms and kitchens are included, and whether it is a routine deep clean or a first-time or post-construction clean, which takes considerably longer.",
   },
   // Home cleaning is routine work and is priced below a deep clean, which is
-  // the distinction the pages already draw. sofa-cleaning is a smaller job
-  // again and keeps the "quoted per job" wording until its figures are
-  // confirmed.
+  // the distinction the pages already draw. sofa-cleaning is a single-item job
+  // and sits below both.
+  "sofa-cleaning": {
+    visitCharge: 0,
+    visitNote: "The upholstery is checked and the figure confirmed before any work is booked.",
+    from: 800,
+    to: 3000,
+    unit: "job",
+    note: "A single two or three seater sits at the lower end, a larger sectional with cushions and a mattress or carpet added costs more. Fabric type matters: a shampoo and extraction suits most fabric upholstery, while leather needs a different treatment. Set stains and pet odour take longer and are not always fully removable, which we will say before starting rather than after.",
+  },
+
   "home-cleaning": {
     visitCharge: 0,
     visitNote: "A team sees the property and confirms the figure before any work is booked.",
