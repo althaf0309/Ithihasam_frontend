@@ -62,7 +62,14 @@
  */
 export const servicePricing = {
   // --- Electrical --------------------------------------------------------
-  electrician: { visitCharge: null, from: null, to: null, unit: "job" },
+  electrician: {
+    visitCharge: 0,
+    visitNote: "An electrician checks the fault and confirms the figure before any work is booked.",
+    from: 300,
+    to: 5000,
+    unit: "job",
+    note: "A single point of work sits at the lower end: a switch or socket replaced, a fan or light fitted, a tripping circuit traced. Jobs move up the range with the number of points and the amount of cable to be run, so partial rewiring or a new circuit from the board is quoted after the fault is seen rather than from this range.",
+  },
   "electrical-plumbing": { visitCharge: null, from: null, to: null, unit: "job" },
 
   // --- Plumbing ----------------------------------------------------------
