@@ -106,7 +106,14 @@ export const servicePricing = {
     unit: "job",
     note: "A drain or filter clear sits at the lower end. Replacement parts move a job up the range, so a drive belt or a door switch costs less than a pump or a control board. Where a repair would approach the price of a comparable new machine, we will say so rather than quote for it.",
   },
-  "refrigerator-repair": { visitCharge: null, from: null, to: null, unit: "job" },
+  "refrigerator-repair": {
+    visitCharge: 0,
+    visitNote: "A technician checks the fridge and confirms the figure before any repair is booked.",
+    from: 400,
+    to: 5000,
+    unit: "job",
+    note: "A coil clean, a door seal or a blocked defrost drain sits at the lower end. Replacement parts move a job up the range, so a fan or a thermostat costs less than a compressor. Where a repair would approach the price of a comparable new fridge, we will say so rather than quote for it.",
+  },
   "tv-repair": { visitCharge: null, from: null, to: null, unit: "job" },
 
   // --- Cleaning ----------------------------------------------------------
