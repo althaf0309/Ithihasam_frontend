@@ -157,10 +157,17 @@ export const servicePricing = {
     unit: "job",
     note: "Where a job falls in that range depends on the pest, the size of the property, and how established the infestation is. A single targeted treatment sits at the lower end; termite work, or a treatment that includes a scheduled follow-up, sits higher.",
   },
-  // Termite and cockroach work are priced separately from a general treatment,
-  // so they keep the "quoted per job" wording until their own figures are
-  // confirmed rather than inheriting the general range.
-  "termite-control": { visitCharge: null, from: null, to: null, unit: "job" },
+  // Termite work is priced above a general treatment, which is what the
+  // pest-control note above already tells the reader. cockroach-control keeps
+  // the "quoted per job" wording until its own figures are confirmed.
+  "termite-control": {
+    visitCharge: 0,
+    visitNote: "An inspection is carried out first and the figure is confirmed before any treatment is booked.",
+    from: 2000,
+    to: 12000,
+    unit: "job",
+    note: "Treating a localised infestation sits at the lower end. A full post-construction treatment costs more because the colony is in the soil beneath the building and has to be reached by drilling along the plinth and floor junctions at set intervals, so the figure follows the perimeter of the property rather than the visible damage. Ask what the warranty covers and for how long, since that varies more between providers than the price does.",
+  },
 
   // --- Painting ----------------------------------------------------------
   // IndiaMART shows Kannur painting between Rs 3.50 and Rs 95 per sq ft, a
