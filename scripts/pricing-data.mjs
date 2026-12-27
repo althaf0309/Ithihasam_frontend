@@ -195,7 +195,14 @@ export const servicePricing = {
     unit: "sq ft",
     note: "The rate covers the sheet and the fixing, which is why it sits well above a painting rate. Where it falls in the range depends on the sheet chosen and its coating, the supporting structure needed, and the height and access of the roof. A leak repair or a few replaced fixings is quoted as a job rather than by area.",
   },
-  fabrication: { visitCharge: null, from: null, to: null, unit: "sq ft" },
+  fabrication: {
+    visitCharge: 0,
+    visitNote: "The opening or the run is measured and a written quote given before any work is booked.",
+    from: 50,
+    to: 120,
+    unit: "sq ft",
+    note: "The rate covers material, fabrication and fitting, and the material is most of it: mild steel sits at the lower end, stainless steel and aluminium higher. Section thickness, the amount of design work in a grill or railing, and the finish all move the figure. Near the coast a heavier coating is worth the difference, because salt air corrodes a thin finish within a season or two.",
+  },
 
   // --- Smart home --------------------------------------------------------
   "cctv-installation": { visitCharge: null, from: null, to: null, unit: "job" },
