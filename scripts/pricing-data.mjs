@@ -96,7 +96,17 @@ export const servicePricing = {
 
   // --- Pest control ------------------------------------------------------
   // Competitors publish: cockroach from Rs 999; termite from Rs 3,000.
-  "pest-control": { visitCharge: null, from: null, to: null, unit: "job" },
+  "pest-control": {
+    visitCharge: 0,
+    visitNote: "An inspection is carried out first and the figure is confirmed before any treatment is booked.",
+    from: 1200,
+    to: 6000,
+    unit: "job",
+    note: "Where a job falls in that range depends on the pest, the size of the property, and how established the infestation is. A single targeted treatment sits at the lower end; termite work, or a treatment that includes a scheduled follow-up, sits higher.",
+  },
+  // Termite and cockroach work are priced separately from a general treatment,
+  // so they keep the "quoted per job" wording until their own figures are
+  // confirmed rather than inheriting the general range.
   "termite-control": { visitCharge: null, from: null, to: null, unit: "job" },
 
   // --- Painting ----------------------------------------------------------
