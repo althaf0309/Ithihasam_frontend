@@ -70,7 +70,14 @@ export const servicePricing = {
     unit: "job",
     note: "A single point of work sits at the lower end: a switch or socket replaced, a fan or light fitted, a tripping circuit traced. Jobs move up the range with the number of points and the amount of cable to be run, so partial rewiring or a new circuit from the board is quoted after the fault is seen rather than from this range.",
   },
-  "electrical-plumbing": { visitCharge: null, from: null, to: null, unit: "job" },
+  "electrical-plumbing": {
+    visitCharge: 0,
+    visitNote: "The fault is checked and the figure confirmed before any work is booked.",
+    from: 400,
+    to: 6000,
+    unit: "job",
+    note: "This covers work that touches both trades, which is why the range sits a little above a single-trade call: a geyser or water heater, a pump, a washing machine connection, or bathroom fittings that need a plumber and an electrician on the same visit. A single switch, tap or fitting is quoted as electrician or plumber work instead, and costs less.",
+  },
 
   // --- Plumbing ----------------------------------------------------------
   plumber: {
