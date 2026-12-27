@@ -181,9 +181,17 @@ export const servicePricing = {
     unit: "job",
     note: "Where a job falls in that range depends on the pest, the size of the property, and how established the infestation is. A single targeted treatment sits at the lower end; termite work, or a treatment that includes a scheduled follow-up, sits higher.",
   },
+  "cockroach-control": {
+    visitCharge: 0,
+    visitNote: "An inspection is carried out first and the figure is confirmed before any treatment is booked.",
+    from: 900,
+    to: 4000,
+    unit: "job",
+    note: "A single kitchen or bathroom treatment sits at the lower end, a whole flat or house higher. Gel baiting usually works better than a spray because it is carried back to the nest, which is what reaches the population you cannot see. An established infestation normally needs a follow-up a few weeks later, once the egg cases have hatched, and that is quoted with the first visit rather than added afterwards.",
+  },
+
   // Termite work is priced above a general treatment, which is what the
-  // pest-control note above already tells the reader. cockroach-control keeps
-  // the "quoted per job" wording until its own figures are confirmed.
+  // pest-control note above already tells the reader.
   "termite-control": {
     visitCharge: 0,
     visitNote: "An inspection is carried out first and the figure is confirmed before any treatment is booked.",
