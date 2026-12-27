@@ -227,7 +227,14 @@ export const servicePricing = {
   },
 
   // --- Smart home --------------------------------------------------------
-  "cctv-installation": { visitCharge: null, from: null, to: null, unit: "job" },
+  "cctv-installation": {
+    visitCharge: 0,
+    visitNote: "The property is surveyed and a written quote given before any work is booked.",
+    from: 1500,
+    to: 15000,
+    unit: "job",
+    note: "The number of cameras is what moves this figure most: a single camera at a gate sits near the bottom, while a typical home setup of three or four cameras with a recorder and storage sits much higher. Camera type, cable runs and the size of the hard drive also count. A quote should state how many cameras, the recorder, and the drive size, because those three decide both the price and how many weeks of footage you keep.",
+  },
   "wifi-setup": { visitCharge: null, from: null, to: null, unit: "job" },
   "smart-home": { visitCharge: null, from: null, to: null, unit: "job" },
 };
