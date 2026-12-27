@@ -187,7 +187,14 @@ export const servicePricing = {
   "furniture-repair": { visitCharge: null, from: null, to: null, unit: "job" },
 
   // --- Roofing and fabrication -------------------------------------------
-  "roofing-sheet-work": { visitCharge: null, from: null, to: null, unit: "sq ft" },
+  "roofing-sheet-work": {
+    visitCharge: 0,
+    visitNote: "The roof is measured and a written quote given before any work is booked.",
+    from: 40,
+    to: 90,
+    unit: "sq ft",
+    note: "The rate covers the sheet and the fixing, which is why it sits well above a painting rate. Where it falls in the range depends on the sheet chosen and its coating, the supporting structure needed, and the height and access of the roof. A leak repair or a few replaced fixings is quoted as a job rather than by area.",
+  },
   fabrication: { visitCharge: null, from: null, to: null, unit: "sq ft" },
 
   // --- Smart home --------------------------------------------------------
